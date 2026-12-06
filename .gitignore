@@ -1,0 +1,13 @@
+# Kişisel yedek dosyalarının yanlışlıkla depoya gönderilmesini engelle
+*.ayna
+ayna-defteri-*.json
+ayna-yedek-*.ayna
+
+# Sistem ve editör artıkları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+_site/
+node_modules/

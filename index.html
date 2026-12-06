@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b683f">
+  <meta name="description" content="Gürültüyü susturup insanın kendi hakikatine bakmasını sağlayan yerel, reklamsız Sokratik muhasebe aynası.">
+  <title>AYNA — Sessiz Muhasebe ve Hikmet Aynası</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- AES-256-GCM Defter Kilidi Ekranı -->
+  <div id="lockOverlay" class="lock-overlay hidden" role="dialog" aria-modal="true" aria-label="Ayna Defter Kilidi">
+    <div class="lock-box">
+      <span class="brand-name">AYNA</span>
+      <p class="prompt-hint">Defterin cihazında AES-256-GCM + PBKDF2-SHA512 ile şifreli. Devam etmek için parolanı gir.</p>
+      <input type="password" id="unlockPassInput" placeholder="Parolan" autocomplete="current-password">
+      <p id="unlockError" class="status-err hidden" style="margin:10px 0 0;"></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="unlockBtn" type="button">Kilidi Aç</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandBtn" type="button" title="Ana Ekrana Dön">
+        <span class="brand-name">AYNA</span>
+        <span class="brand-sub">sessiz muhasebe</span>
+      </button>
+
+      <nav class="nav" aria-label="Ana menü">
+        <button class="nav-btn active" data-view="session" type="button">Oturum</button>
+        <button class="nav-btn" data-view="journal" type="button">Defter</button>
+        <button class="nav-btn" data-view="corpus" type="button">Hazine</button>
+        <button class="nav-btn" data-view="settings" type="button">Ayarlar</button>
+        <button class="nav-btn hidden" id="quickLockBtn" type="button" title="Defteri Kilitle">🔒</button>
+        <button class="nav-btn" id="themeBtn" type="button" title="Gece / Gündüz">◐</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- VIEW 1: SOKRATİK OTURUM -->
+      <section id="view-session" class="view active">
+        <div id="stage-threshold">
+          <div class="threshold-card">
+            <p class="eyebrow">Günün Eşiği</p>
+            <p class="quote-text" id="thresholdQuote"></p>
+            <p class="quote-source" id="thresholdSource"></p>
+          </div>
+
+          <p class="honesty-note">
+            Ben bir rehber ya da bilge değilim; yalnızca sözlerini sana geri tutan sessiz bir aynayım.
+            Yazdıkların yalnızca bu cihazda kalır.
+          </p>
+
+          <div class="card">
+            <h1 class="prompt-title">Şu an gönlünü en çok ne daraltıyor ya da zihnini ne meşgul ediyor?</h1>
+            <p class="prompt-hint">Kısa, filtresiz bir cümle yeter. Günde tek oturum, en fazla 3 soru.</p>
+            <textarea id="initialInput" rows="4" placeholder="Örn: İş yerinde çok emek verdim ama görülmediğimi hissediyorum..."></textarea>
+            <div class="actions">
+              <span class="prompt-hint" id="modeStatusHint" style="margin:0;">Yerel • Çevrimdışı • Reklamsız</span>
+              <button class="btn btn-primary" id="startBtn" type="button">Aynaya Bak</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kriz Güvenlik Ekranı -->
+        <div id="stage-crisis" class="crisis-box hidden">
+          <h3>Şu an ağır bir yük taşıyor olabilirsin</h3>
+          <p>
+            Ayna yalnızca sakin tefekkür için tasarlanmış basit bir araçtır; zor bir kriz anında
+            gerçek bir insanın desteğinin yerini tutamaz. Lütfen yalnız kalma ve şu an güvendiğin birine
+            ya da profesyonel destek hattına ulaş:
+          </p>
+          <ul>
+            <li><strong>Türkiye Acil Yardım:</strong> 112</li>
+            <li><strong>Sağlık Bakanlığı Psikososyal Destek / MHRS:</strong> 182</li>
+            <li><strong>Uluslararası Ücretsiz Destek Hatları:</strong> findahelpline.com</li>
+          </ul>
+          <div class="actions">
+            <button class="btn" id="crisisBackBtn" type="button">Başa Dön</button>
+          </div>
+        </div>
+
+        <!-- 3 Adımlı Perde Aralama -->
+        <div id="stage-dialogue" class="hidden">
+          <div class="step-indicator">
+            <span id="stepCounter">Adım 1 / 3</span>
+            <span class="hal-badge" id="detectedHalBadge"></span>
+          </div>
+
+          <div class="thread" id="dialogueThread"></div>
+
+          <div class="card" id="answerCard">
+            <label for="answerInput" class="prompt-hint" style="display:block; margin-bottom:10px;">
+              Kendine dürüst bir yanıt ver:
+            </label>
+            <textarea id="answerInput" rows="3" placeholder="Acele etme, içinden geldiği gibi yaz..."></textarea>
+            <div class="actions">
+              <button class="btn btn-ghost" id="resetSessionBtn" type="button">Oturumu Bırak</button>
+              <button class="btn btn-primary" id="nextStepBtn" type="button">Devam Et</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Çift Yankı + Tek Cümlelik Berraklık -->
+        <div id="stage-clarity" class="hidden">
+          <div class="step-indicator">
+            <span>Kapanış • Berraklık</span>
+            <span class="hal-badge" id="clarityHalBadge"></span>
+          </div>
+
+          <div class="thread" id="summaryThread"></div>
+
+          <div class="echoes-wrap">
+            <p class="eyebrow">Hâline Eşlik Eden İki Kadim Yankı (Birini seçebilir veya işaretleyebilirsin)</p>
+            <div class="echoes-grid" id="dualEchoesGrid"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="prompt-title">Gürültü dindiğinde elinde kalan tek cümle ne?</h2>
+            <p class="prompt-hint">Kendi vardığın berraklığı bir cümleyle Ayna Defteri’ne bırak.</p>
+            <textarea id="clarityInput" rows="2" placeholder="Örn: Emeğimin değerini başkasının onayında aramadan sakin bir dille katkımı ifade edeceğim."></textarea>
+
+            <div style="margin-top:16px;">
+              <span class="prompt-hint" style="display:block; margin-bottom:6px;">Bu farkındalık hangi değerine temas ediyor? (İsteğe bağlı)</span>
+              <div class="clarity-options" id="clarityValues"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <span class="prompt-hint" style="display:block; margin-bottom:6px;">Zihnin biraz daha berraklaştı mı?</span>
+              <div class="clarity-options" id="clarityRating">
+                <button type="button" class="chip" data-rating="evet">Evet, berraklaştı</button>
+                <button type="button" class="chip" data-rating="kismen">Biraz sakinleşti</button>
+                <button type="button" class="chip" data-rating="henuz">Henüz değil</button>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-ghost" id="cancelClarityBtn" type="button">Kaydetmeden Çık</button>
+              <button class="btn btn-primary" id="saveClarityBtn" type="button">Kaydet ve Oturumu Kapat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sessiz Uğurlama -->
+        <div id="stage-farewell" class="hidden">
+          <div class="farewell-card">
+            <p class="eyebrow">Oturum Tamamlandı</p>
+            <h2 class="farewell-title">Sözün bittiği yerde tefekkür başlar.</h2>
+            <p class="prompt-hint">Bugünlük bu kadar yeter. Şimdi ekranı kapat ve gününe dön.</p>
+            <div class="farewell-clarity" id="farewellClarityText"></div>
+            <p class="quote-source" id="farewellEchoText"></p>
+            <div style="margin-top:26px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn" id="openJournalAfterBtn" type="button">Ayna Defterini Gör</button>
+              <button class="btn btn-ghost" id="newSessionBtn" type="button">Yeni Oturum Başlat</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AYNA DEFTERİ -->
+      <section id="view-journal" class="view">
+        <div class="actions" style="margin-top:0; margin-bottom:18px;">
+          <h2 class="prompt-title" style="margin:0;">Ayna Defteri</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="toggleBackupPanelBtn" type="button">Şifreli Yedek / Geri Yükle</button>
+            <button class="btn btn-danger" id="clearAllBtn" type="button">Tümünü Sil</button>
+          </div>
+        </div>
+
+        <!-- Şifreli .ayna Yedek & Geri Yükleme Paneli -->
+        <div id="backupPanel" class="backup-panel hidden">
+          <div class="setting-label" style="margin-bottom:4px;">Şifreli Yedek (.ayna) ve Geri Yükleme</div>
+          <p class="prompt-hint" style="margin-bottom:12px;">
+            Kayıtların, işaretli yankıların ve değerlerin AES-256-GCM + PBKDF2-SHA512 ile şifrelenerek
+            taşınabilir bir <code>.ayna</code> dosyasına aktarılır (API anahtarın dışa aktarılmaz).
+          </p>
+
+          <div class="field-group" style="margin-top:0;">
+            <label for="backupPassInput">Yedek Parolası (en az 4 karakter; kilit açıksa boş bırakırsan mevcut kilit parolan kullanılır)</label>
+            <input type="password" id="backupPassInput" placeholder="Yedek şifreleme parolası" autocomplete="off">
+          </div>
+
+          <div class="actions" style="margin-top:12px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="exportEncryptedBtn" type="button">Şifreli .ayna İndir</button>
+              <button class="btn" id="exportBtn" type="button">Düz JSON İndir</button>
+            </div>
+            <div>
+              <input type="file" id="importFileInput" accept=".ayna,.json,application/json" class="hidden">
+              <button class="btn" id="importTriggerBtn" type="button">Yedekten Geri Yükle</button>
+            </div>
+          </div>
+
+          <!-- Şifreli dosya seçildiğinde açılan parola kutusu -->
+          <div id="importPassBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+            <label for="importPassInput" class="prompt-hint" style="display:block; margin-bottom:6px;">
+              Seçilen dosya şifreli. Açmak için yedek parolasını gir:
+            </label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="password" id="importPassInput" placeholder="Yedek parolası" autocomplete="off">
+              <button class="btn btn-primary" id="confirmImportBtn" type="button" style="white-space:nowrap;">Çöz ve Birleştir</button>
+            </div>
+          </div>
+
+          <p id="backupStatusMsg" class="prompt-hint" style="margin:10px 0 0;"></p>
+        </div>
+
+        <!-- Değer-Eylem Pusulası (Haftalık Muhasebe) -->
+        <div id="compassCard" class="compass-card">
+          <div class="actions" style="margin-top:0;">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px;">Değer–Eylem Pusulası • Son 7 Gün</p>
+            </div>
+            <button class="btn btn-ghost" id="toggleValuesEditorBtn" type="button" style="font-size:0.8rem;">Değerleri Seç (1–5)</button>
+          </div>
+          <div id="compassValuesEditor" class="hidden" style="margin:10px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+            <p class="prompt-hint" style="margin-bottom:8px;">Kendin için pusula olacak en fazla 5 temel değer seç:</p>
+            <div class="compass-pills" id="valuesPickerGrid"></div>
+          </div>
+          <div class="compass-pills" id="compassStats"></div>
+          <p class="compass-question" id="compassQuestion"></p>
+        </div>
+
+        <div id="patternBanner" class="pattern-banner hidden"></div>
+        <div id="journalList"></div>
+      </section>
+
+      <!-- VIEW 3: DOĞRULANMIŞ HİKMET HAZİNESİ -->
+      <section id="view-corpus" class="view">
+        <h2 class="prompt-title">Doğrulanmış Hikmet Hazinesi (<span id="corpusCount"></span>)</h2>
+        <p class="prompt-hint">
+          Ayna asla uydurma alıntı üretmez. Yapay zekâ modu açıkken bile tüm yankılar yalnızca bu yerel hazineden seçilir.
+        </p>
+        <div class="filter-row" id="corpusFilters">
+          <button type="button" class="chip active" data-filter="all">Tümü</button>
+          <button type="button" class="chip" data-filter="starred">★ İşaretliler</button>
+          <button type="button" class="chip" data-filter="Yunus Emre">Yunus Emre</button>
+          <button type="button" class="chip" data-filter="Mevlânâ">Mevlânâ</button>
+          <button type="button" class="chip" data-filter="İmam Gazâlî">Gazâlî</button>
+          <button type="button" class="chip" data-filter="İbn Arabî">İbn Arabî</button>
+          <button type="button" class="chip" data-filter="Hacı Bektaş-ı Velî">Hacı Bektaş</button>
+          <button type="button" class="chip" data-filter="Şems-i Tebrîzî">Şems</button>
+          <button type="button" class="chip" data-filter="Ferîdüddin Attâr">Attâr</button>
+          <button type="button" class="chip" data-filter="Stoa">Stoa</button>
+        </div>
+        <div id="corpusList"></div>
+      </section>
+
+      <!-- VIEW 4: YEREL AYARLAR -->
+      <section id="view-settings" class="view">
+        <h2 class="prompt-title">Yerel Ayarlar</h2>
+        <p class="prompt-hint">Tüm kayıtlar ve anahtarlar yalnızca bu cihazda tutulur; aracı sunucu yoktur.</p>
+
+        <!-- Görünüm -->
+        <div class="card">
+          <div class="setting-row" style="padding:0;">
+            <div>
+              <div class="setting-label">Görünüm</div>
+              <div class="setting-desc">Kağıt (Gündüz) veya Mürekkep (Gece) teması</div>
+            </div>
+            <button class="btn" id="settingsThemeBtn" type="button">Temayı Değiştir</button>
+          </div>
+        </div>
+
+        <!-- Sokratik Motor -->
+        <div class="card">
+          <div class="setting-label">Sokratik Soru Motoru</div>
+          <div class="setting-desc">
+            Varsayılan olarak %100 çevrimdışı çalışır. İstersen cümlelerine özel Sokratik sorular için kendi
+            Gemini API anahtarını veya yerel Ollama sunucunu bağlayabilirsin.
+          </div>
+
+          <div class="provider-pills" id="providerPills">
+            <button type="button" class="chip" data-provider="offline">Çevrimdışı Motor</button>
+            <button type="button" class="chip" data-provider="gemini">Doğrudan Gemini API</button>
+            <button type="button" class="chip" data-provider="ollama">Yerel Ollama</button>
+          </div>
+
+          <div id="geminiFields" class="hidden">
+            <div class="field-group">
+              <label for="geminiApiKey">Gemini API Anahtarı (yalnızca bu cihazda saklanır)</label>
+              <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="geminiModel">Model</label>
+              <input type="text" id="geminiModel" placeholder="gemini-2.5-flash">
+            </div>
+          </div>
+
+          <div id="ollamaFields" class="hidden">
+            <div class="field-group">
+              <label for="ollamaUrl">Ollama Adresi</label>
+              <input type="url" id="ollamaUrl" placeholder="http://localhost:11434">
+            </div>
+            <div class="field-group">
+              <label for="ollamaModel">Model Adı</label>
+              <input type="text" id="ollamaModel" placeholder="gemma3:4b veya llama3.2">
+            </div>
+          </div>
+
+          <div class="actions">
+            <span id="aiStatusMsg" class="prompt-hint" style="margin:0;"></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="testAiBtn" type="button">Bağlantıyı Test Et</button>
+              <button class="btn btn-primary" id="saveSettingsBtn" type="button">Kaydet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kuantum Dayanıklı Simetrik Defter Kilidi -->
+        <div class="card">
+          <div class="setting-label">Defter Kilidi (AES-256-GCM • Kuantum Dayanıklı Simetrik)</div>
+          <div class="setting-desc" id="lockStatusDesc">
+            Parola belirlediğinde Ayna Defteri, işaretli yankılar ve API anahtarın tarayıcıda kripto-çevik AES-256-GCM + PBKDF2-SHA512 ile şifrelenir.
+          </div>
+
+          <div id="enableLockBox">
+            <div class="field-group">
+              <label for="newPassInput">Yeni Parola (en az 4 karakter)</label>
+              <input type="password" id="newPassInput" placeholder="Parolanı belirle" autocomplete="new-password">
+            </div>
+            <div class="field-group">
+              <label for="confirmPassInput">Parola Tekrar</label>
+              <input type="password" id="confirmPassInput" placeholder="Parolanı tekrar gir" autocomplete="new-password">
+            </div>
+            <div class="actions">
+              <span id="lockMsg" class="prompt-hint" style="margin:0;"></span>
+              <button class="btn btn-primary" id="enableLockBtn" type="button">Şifrelemeyi Aç</button>
+            </div>
+          </div>
+
+          <div id="disableLockBox" class="hidden">
+            <div class="actions">
+              <span class="status-ok">Kilit aktif (AES-256-GCM + PBKDF2-SHA512)</span>
+              <button class="btn btn-danger" id="disableLockBtn" type="button">Kilidi Kaldır</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      AYNA • Yerel PWA Prototipi • Veriler cihazından dışarı çıkmaz
+    </footer>
+  </div>
+
+  <script src="./js/corpus.js"></script>
+  <script src="./js/crypto.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

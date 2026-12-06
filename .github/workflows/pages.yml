@@ -1,0 +1,61 @@
+name: Test ve GitHub Pages Yayını
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sözdizimi ve birim testlerini çalıştır
+        run: |
+          node --check js/corpus.js
+          node --check js/crypto.js
+          node --check js/engine.js
+          node --check js/app.js
+          node --check sw.js
+          node --test test/ayna.test.mjs
+
+      - name: Temiz statik yayın klasörünü hazırla
+        run: |
+          mkdir -p _site/js
+          cp index.html styles.css manifest.json icon.svg sw.js .nojekyll _site/
+          cp js/corpus.js js/crypto.js js/engine.js js/app.js _site/js/
+
+      - name: GitHub Pages yapılandır
+        uses: actions/configure-pages@v5
+
+      - name: Yayın paketini yükle
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages'e yayınla
+        id: deployment
+        uses: actions/deploy-pages@v4
