@@ -9,7 +9,8 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const { HALLER, HIKMET_CORPUS } = require('../js/corpus.js');
+const { UI_STRINGS } = require('../js/i18n.js');
+const { HALLER, HIKMET_CORPUS, localizeQuote } = require('../js/corpus.js');
 const CRYPTO = require('../js/crypto.js');
 const {
   DEGERLER,
@@ -198,4 +199,45 @@ test('encrypted .ayna backup roundtrip and deduplicated mergeVaultBackup', async
   assert.equal(merged.entries[0].id, 'e-2'); // newest first
   assert.deepEqual(new Set(merged.starredIds), new Set(['yunus-01', 'epiktetos-01', 'marcus-01']));
   assert.deepEqual(merged.values, ['durustluk', 'sabir']);
+});
+
+test('bilingual TR/EN parity: all UI keys, all 49 corpus EN translations, and English Socratic/compass logic', () => {
+  const trKeys = Object.keys(UI_STRINGS.tr).sort();
+  const enKeys = Object.keys(UI_STRINGS.en).sort();
+  assert.deepEqual(enKeys, trKeys, 'EN and TR UI string keys must match exactly');
+
+  for (const item of HIKMET_CORPUS) {
+    assert.ok(item.en && item.en.yazar && item.en.ekol && item.en.eser && item.en.metin, `Missing EN translation on ${item.id}`);
+    assert.ok(item.en.tefekkur && item.en.tefekkur.endsWith('?'), `Missing EN tefekkur question on ${item.id}`);
+    const loc = localizeQuote(item, 'en');
+    assert.equal(loc.metin, item.en.metin);
+  }
+
+  assert.equal(detectHal('I feel angry and resentful about how unfair this was.'), 'ofke');
+  assert.equal(detectHal('I feel unseen and crave approval and praise at work.'), 'onay_arayisi');
+  assert.equal(detectHal('I am anxious and worried about an uncertain future.'), 'kaygi_belirsizlik');
+  assert.equal(checkCrisisSignal('I want to die'), true);
+
+  for (const hal of Object.keys(HALLER)) {
+    const q0 = getSocraticQuestion(hal, 0, 'en');
+    const q1 = getSocraticQuestion(hal, 1, 'en');
+    const q2 = getSocraticQuestion(hal, 2, 'en');
+    assert.equal(new Set([q0, q1, q2]).size, 3, `Expected 3 distinct EN questions for ${hal}`);
+  }
+
+  const now = new Date('2026-12-06T12:00:00Z').getTime();
+  const compassEn = buildWeeklyCompass(
+    [{ id: '1', createdAt: '2026-12-05T10:00:00Z', hal: 'ofke', values: ['sukunet'] }],
+    ['durustluk', 'sukunet'],
+    now,
+    'en'
+  );
+  assert.ok(compassEn.reflectionPrompt.includes('Honesty'));
+
+  const summaryEn = summarizePatterns(
+    [{ hal: 'onay_arayisi', createdAt: '2026-12-05T10:00:00Z' }],
+    now,
+    'en'
+  );
+  assert.ok(summaryEn.includes('seeking approval'));
 });

@@ -1,11 +1,13 @@
-// Ayna — Minimalist Yerel PWA, AES-256-GCM Şifreleme ve Akıllı Ayna Akışı
+// Ayna — İki Dilli (TR / EN) Minimalist Yerel PWA, AES-256-GCM ve Akıllı Ayna
 
 (function () {
-  const { HALLER, HIKMET_CORPUS } = window.AYNA_CORPUS;
+  const { getStrings } = window.AYNA_I18N;
+  const { HIKMET_CORPUS, localizeQuote, getHalLabel } = window.AYNA_CORPUS;
   const CRYPTO = window.AYNA_CRYPTO;
   const {
     DEGERLER,
-    STEP_META,
+    getStepMeta,
+    getDegerLabel,
     checkCrisisSignal,
     detectHal,
     getDailyThresholdQuote,
@@ -20,12 +22,13 @@
   const STORAGE_KEYS = {
     vault: 'ayna_vault_v2',
     legacyEntries: 'ayna_entries_v1',
-    prefs: 'ayna_prefs_v2' // Yalnızca tema gibi hassas olmayan arayüz tercihi
+    prefs: 'ayna_prefs_v2'
   };
 
-  // --- Bellek İçi Kasa (Kilit açıkken yalnızca RAM'de durur) ---
   let activePassphrase = null;
   let isVaultLocked = false;
+  let currentLang = 'tr';
+
   let vault = {
     entries: [],
     starredIds: [],
@@ -55,6 +58,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const t = () => getStrings(currentLang);
 
   function escapeHtml(str) {
     return String(str || '')
@@ -64,18 +68,24 @@
       .replace(/"/g, '&quot;');
   }
 
-  // --- Tema Tercihi ---
-  function loadTheme() {
+  // --- Tercihler (Tema + Dil) ---
+  function loadPrefs() {
     try {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.prefs) || '{}');
-      return p.theme === 'dark' ? 'dark' : 'light';
+      const detected = (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      return {
+        theme: p.theme === 'dark' ? 'dark' : 'light',
+        lang: p.lang === 'en' || p.lang === 'tr' ? p.lang : detected
+      };
     } catch (_) {
-      return 'light';
+      return { theme: 'light', lang: 'tr' };
     }
   }
 
-  function saveTheme(theme) {
-    localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({ theme }));
+  function savePrefs(partial) {
+    const next = { ...loadPrefs(), ...partial };
+    localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(next));
+    return next;
   }
 
   function applyTheme(theme) {
@@ -83,12 +93,52 @@
   }
 
   function toggleTheme() {
-    const next = loadTheme() === 'dark' ? 'light' : 'dark';
-    saveTheme(next);
+    const next = loadPrefs().theme === 'dark' ? 'light' : 'dark';
+    savePrefs({ theme: next });
     applyTheme(next);
   }
 
-  // --- Kasa (Vault) Okuma / Yazma & Şifreleme ---
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'tr';
+    const str = t();
+    document.documentElement.setAttribute('lang', currentLang);
+    document.title = str.pageTitle;
+    $('langBtn').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (typeof str[key] === 'string') el.textContent = str[key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (typeof str[key] === 'string') el.setAttribute('placeholder', str[key]);
+    });
+
+    initThreshold();
+    updateModeHints();
+    renderCorpusFilters();
+    renderCorpus(state.corpusFilter);
+    renderJournal();
+    renderSettings();
+    if (state.echoes.length > 0) {
+      renderDualEchoes();
+      renderClarityValueChips();
+    }
+    if (state.turns.length > 0) {
+      $('detectedHalBadge').textContent = getHalLabel(state.hal, currentLang);
+      $('clarityHalBadge').textContent = getHalLabel(state.hal, currentLang);
+      $('stepCounter').textContent = str.stepLabel(Math.min(state.stepIndex + 1, 3));
+      $('nextStepBtn').textContent = state.stepIndex === 2 ? str.toEchoesBtn : str.continueBtn;
+    }
+  }
+
+  function setLanguage(lang) {
+    savePrefs({ lang });
+    applyLanguage(lang);
+  }
+
+  // --- Kasa (Vault) ---
   function normalizeVault(raw) {
     const ai = (raw && raw.ai) || {};
     const validVals = Array.isArray(raw && raw.values)
@@ -120,7 +170,6 @@
   function initVaultOnLoad() {
     const rawStr = localStorage.getItem(STORAGE_KEYS.vault);
     if (!rawStr) {
-      // Eski v1 kayıtları varsa sessizce taşı
       try {
         const legacy = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacyEntries) || '[]');
         if (Array.isArray(legacy) && legacy.length > 0) {
@@ -167,8 +216,8 @@
       renderJournal();
       renderCorpus(state.corpusFilter);
       renderSettings();
-    } catch (err) {
-      errEl.textContent = err.message || 'Parola hatalı.';
+    } catch (_) {
+      errEl.textContent = t().wrongPass;
       errEl.classList.remove('hidden');
     }
   }
@@ -186,18 +235,19 @@
   }
 
   function updateModeHints() {
+    const str = t();
     const p = vault.ai.provider;
-    const lockTag = activePassphrase ? ' • Şifreli' : '';
+    const lockTag = activePassphrase ? str.modeEncrypted : '';
     const modeLabel = p === 'gemini'
       ? `Gemini (${vault.ai.geminiModel})`
       : p === 'ollama'
-        ? `Yerel Ollama (${vault.ai.ollamaModel})`
-        : 'Yerel • Çevrimdışı';
-    $('modeStatusHint').textContent = `${modeLabel}${lockTag} • Reklamsız`;
+        ? `Ollama (${vault.ai.ollamaModel})`
+        : str.modeOffline;
+    $('modeStatusHint').textContent = `${modeLabel}${lockTag}${str.modeAdFree}`;
     $('quickLockBtn').classList.toggle('hidden', !activePassphrase);
   }
 
-  // --- Görünüm Geçişleri ---
+  // --- Görünümler ---
   function switchView(viewName) {
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
     document.querySelectorAll('.nav-btn[data-view]').forEach((b) => b.classList.remove('active'));
@@ -217,7 +267,7 @@
     });
   }
 
-  // --- Favori (İşaretleme) ---
+  // --- Favoriler ---
   function isStarred(quoteId) {
     return vault.starredIds.includes(quoteId);
   }
@@ -231,12 +281,12 @@
     await persistVault();
   }
 
-  // --- Eşik & Oturum Akışı ---
+  // --- Eşik & Oturum ---
   function initThreshold() {
-    const quote = getDailyThresholdQuote();
+    const quote = localizeQuote(getDailyThresholdQuote(), currentLang);
     $('thresholdQuote').textContent = `“${quote.metin}”`;
     $('thresholdSource').textContent = `— ${quote.yazar}, ${quote.eser}`;
-    $('corpusCount').textContent = `${HIKMET_CORPUS.length} kaynak`;
+    $('corpusCount').textContent = t().corpusCount(HIKMET_CORPUS.length);
   }
 
   function renderThread(containerId) {
@@ -265,9 +315,10 @@
       return;
     }
 
+    const str = t();
     state.busy = true;
     $('startBtn').disabled = true;
-    $('startBtn').textContent = 'Dinliyorum...';
+    $('startBtn').textContent = str.listeningBtn;
 
     try {
       state.initialThought = text;
@@ -276,18 +327,18 @@
       state.turns = [{ role: 'user', content: text }];
       state.clarityRating = null;
 
-      const { question, source } = await generateSocraticQuestion(vault.ai, state.hal, state.turns, 0);
+      const { question, source } = await generateSocraticQuestion(vault.ai, state.hal, state.turns, 0, currentLang);
+      const layer = getStepMeta(0, currentLang);
       const srcNote = source === 'offline' ? '' : ` • ${source}`;
       state.turns.push({
         role: 'assistant',
         content: question,
-        layerTitle: `1/3 • ${STEP_META[0].title}${srcNote}`
+        layerTitle: `1/3 • ${layer.title}${srcNote}`
       });
 
-      const halLabel = (HALLER[state.hal] || HALLER.kendini_bilme).label;
-      $('detectedHalBadge').textContent = halLabel;
-      $('stepCounter').textContent = 'Adım 1 / 3';
-      $('nextStepBtn').textContent = 'Devam Et';
+      $('detectedHalBadge').textContent = getHalLabel(state.hal, currentLang);
+      $('stepCounter').textContent = str.stepLabel(1);
+      $('nextStepBtn').textContent = str.continueBtn;
       renderThread('dialogueThread');
       $('answerInput').value = '';
       showStage('dialogue');
@@ -295,7 +346,7 @@
     } finally {
       state.busy = false;
       $('startBtn').disabled = false;
-      $('startBtn').textContent = 'Aynaya Bak';
+      $('startBtn').textContent = t().startBtn;
     }
   }
 
@@ -308,23 +359,25 @@
       return;
     }
 
+    const str = t();
     state.busy = true;
     $('nextStepBtn').disabled = true;
-    $('nextStepBtn').textContent = state.stepIndex === 2 ? 'Yankılar seçiliyor...' : 'Düşünüyorum...';
+    $('nextStepBtn').textContent = state.stepIndex === 2 ? str.pickingEchoesBtn : str.thinkingBtn;
 
     try {
       state.turns.push({ role: 'user', content: answer });
       state.stepIndex += 1;
 
       if (state.stepIndex < 3) {
-        const { question, source } = await generateSocraticQuestion(vault.ai, state.hal, state.turns, state.stepIndex);
+        const { question, source } = await generateSocraticQuestion(vault.ai, state.hal, state.turns, state.stepIndex, currentLang);
+        const layer = getStepMeta(state.stepIndex, currentLang);
         const srcNote = source === 'offline' ? '' : ` • ${source}`;
         state.turns.push({
           role: 'assistant',
           content: question,
-          layerTitle: `${state.stepIndex + 1}/3 • ${STEP_META[state.stepIndex].title}${srcNote}`
+          layerTitle: `${state.stepIndex + 1}/3 • ${layer.title}${srcNote}`
         });
-        $('stepCounter').textContent = `Adım ${state.stepIndex + 1} / 3`;
+        $('stepCounter').textContent = str.stepLabel(state.stepIndex + 1);
         renderThread('dialogueThread');
         $('answerInput').value = '';
         $('answerInput').focus();
@@ -334,18 +387,17 @@
     } finally {
       state.busy = false;
       $('nextStepBtn').disabled = false;
-      $('nextStepBtn').textContent = state.stepIndex === 2 ? 'Yankılara Geç' : 'Devam Et';
+      $('nextStepBtn').textContent = state.stepIndex === 2 ? t().toEchoesBtn : t().continueBtn;
     }
   }
 
   async function openClarityStage() {
     const seed = vault.entries.length + Date.now();
-    const { echoes } = await selectGroundedDualEchoes(vault.ai, state.hal, state.turns, seed);
+    const { echoes } = await selectGroundedDualEchoes(vault.ai, state.hal, state.turns, seed, currentLang);
     state.echoes = echoes;
     state.selectedEchoId = state.echoes[0].id;
 
-    const halLabel = (HALLER[state.hal] || HALLER.kendini_bilme).label;
-    $('clarityHalBadge').textContent = halLabel;
+    $('clarityHalBadge').textContent = getHalLabel(state.hal, currentLang);
     renderThread('summaryThread');
     renderDualEchoes();
 
@@ -361,10 +413,10 @@
     const wrap = $('clarityValues');
     wrap.innerHTML = vault.values
       .map((vid) => {
-        const d = DEGERLER[vid];
-        if (!d) return '';
+        const label = getDegerLabel(vid, currentLang);
+        if (!label) return '';
         const active = state.selectedEntryValues.includes(vid) ? 'active' : '';
-        return `<button type="button" class="chip ${active}" data-entry-val="${escapeHtml(vid)}">${escapeHtml(d.label)}</button>`;
+        return `<button type="button" class="chip ${active}" data-entry-val="${escapeHtml(vid)}">${escapeHtml(label)}</button>`;
       })
       .join('');
 
@@ -382,9 +434,11 @@
   }
 
   function renderDualEchoes() {
+    const str = t();
     const grid = $('dualEchoesGrid');
     grid.innerHTML = state.echoes
-      .map((q) => {
+      .map((rawQ) => {
+        const q = localizeQuote(rawQ, currentLang);
         const selected = q.id === state.selectedEchoId ? 'selected' : '';
         const starred = isStarred(q.id);
         return `
@@ -397,7 +451,7 @@
             <div class="echo-footer">
               <p class="echo-meta">— ${escapeHtml(q.yazar)}, <em>${escapeHtml(q.eser)}</em></p>
               <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-star-id="${escapeHtml(q.id)}">
-                ${starred ? '★ İşaretli' : '☆ İşaretle'}
+                ${starred ? str.starredBtn : str.starBtn}
               </button>
             </div>
           </div>
@@ -429,7 +483,8 @@
       return;
     }
 
-    const chosenEcho = state.echoes.find((q) => q.id === state.selectedEchoId) || state.echoes[0];
+    const rawEcho = state.echoes.find((q) => q.id === state.selectedEchoId) || state.echoes[0];
+    const locEcho = localizeQuote(rawEcho, currentLang);
     const entry = {
       id: 'ayna-' + Date.now(),
       createdAt: new Date().toISOString(),
@@ -438,8 +493,8 @@
       clarity,
       values: [...state.selectedEntryValues],
       rating: state.clarityRating || 'belirtilmedi',
-      echo: chosenEcho
-        ? { id: chosenEcho.id, yazar: chosenEcho.yazar, eser: chosenEcho.eser, metin: chosenEcho.metin }
+      echo: rawEcho
+        ? { id: rawEcho.id, yazar: locEcho.yazar, eser: locEcho.eser, metin: locEcho.metin }
         : null
     };
 
@@ -447,8 +502,8 @@
     await persistVault();
 
     $('farewellClarityText').textContent = `“${clarity}”`;
-    $('farewellEchoText').textContent = chosenEcho
-      ? `Yankı: “${chosenEcho.metin}” — ${chosenEcho.yazar}, ${chosenEcho.eser}`
+    $('farewellEchoText').textContent = locEcho
+      ? `${t().echoPrefix}: “${locEcho.metin}” — ${locEcho.yazar}, ${locEcho.eser}`
       : '';
     showStage('farewell');
   }
@@ -457,17 +512,18 @@
     $('initialInput').value = '';
     $('answerInput').value = '';
     $('clarityInput').value = '';
-    $('nextStepBtn').textContent = 'Devam Et';
+    $('nextStepBtn').textContent = t().continueBtn;
     showStage('threshold');
   }
 
   // --- Değer-Eylem Pusulası & Defter ---
   function renderCompass() {
-    const compass = buildWeeklyCompass(vault.entries, vault.values);
+    const str = t();
+    const compass = buildWeeklyCompass(vault.entries, vault.values, Date.now(), currentLang);
     $('compassStats').innerHTML = compass.items
       .map((item) => {
         const cls = item.count === 0 ? 'compass-stat silent' : 'compass-stat';
-        const suffix = item.count === 0 ? 'sessiz' : `${item.count} temas`;
+        const suffix = item.count === 0 ? str.silentWord : str.touchWord(item.count);
         return `<span class="${cls}"><strong>${escapeHtml(item.label)}</strong> · ${escapeHtml(suffix)}</span>`;
       })
       .join('');
@@ -477,7 +533,7 @@
     picker.innerHTML = Object.values(DEGERLER)
       .map((d) => {
         const active = vault.values.includes(d.id) ? 'active' : '';
-        return `<button type="button" class="chip ${active}" data-pick-val="${escapeHtml(d.id)}">${escapeHtml(d.label)}</button>`;
+        return `<button type="button" class="chip ${active}" data-pick-val="${escapeHtml(d.id)}">${escapeHtml(getDegerLabel(d.id, currentLang))}</button>`;
       })
       .join('');
 
@@ -485,10 +541,10 @@
       chip.addEventListener('click', async () => {
         const vid = chip.getAttribute('data-pick-val');
         if (vault.values.includes(vid)) {
-          if (vault.values.length <= 1) return; // En az 1 değer kalsın
+          if (vault.values.length <= 1) return;
           vault.values = vault.values.filter((v) => v !== vid);
         } else {
-          if (vault.values.length >= 5) return; // En fazla 5 değer
+          if (vault.values.length >= 5) return;
           vault.values.push(vid);
         }
         await persistVault();
@@ -499,9 +555,10 @@
 
   function renderJournal() {
     renderCompass();
+    const str = t();
     const entries = vault.entries;
     const banner = $('patternBanner');
-    const summary = summarizePatterns(entries);
+    const summary = summarizePatterns(entries, Date.now(), currentLang);
 
     if (summary) {
       banner.textContent = summary;
@@ -512,19 +569,28 @@
 
     const list = $('journalList');
     if (entries.length === 0) {
-      list.innerHTML = '<div class="empty-state">Henüz kaydedilmiş bir berraklık cümlen yok. İlk oturumunu tamamladığında burada görünecek.</div>';
+      list.innerHTML = `<div class="empty-state">${escapeHtml(str.emptyJournal)}</div>`;
       return;
     }
 
+    const locale = currentLang === 'en' ? 'en-US' : 'tr-TR';
     list.innerHTML = entries
       .map((e) => {
-        const dateStr = new Date(e.createdAt).toLocaleDateString('tr-TR', {
+        const dateStr = new Date(e.createdAt).toLocaleDateString(locale, {
           day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
-        const halLabel = (HALLER[e.hal] || HALLER.kendini_bilme).label;
+        const halLabel = getHalLabel(e.hal, currentLang);
         const valTags = Array.isArray(e.values) && e.values.length > 0
-          ? `<div class="entry-values">${e.values.map((v) => DEGERLER[v] ? `<span class="value-tag">${escapeHtml(DEGERLER[v].label)}</span>` : '').join('')}</div>`
+          ? `<div class="entry-values">${e.values.map((v) => getDegerLabel(v, currentLang) ? `<span class="value-tag">${escapeHtml(getDegerLabel(v, currentLang))}</span>` : '').join('')}</div>`
           : '';
+
+        let echoHtml = '';
+        if (e.echo) {
+          const corpusMatch = e.echo.id ? HIKMET_CORPUS.find((q) => q.id === e.echo.id) : null;
+          const loc = corpusMatch ? localizeQuote(corpusMatch, currentLang) : e.echo;
+          echoHtml = `<p class="entry-echo">“${escapeHtml(loc.metin)}” — ${escapeHtml(loc.yazar)} (${escapeHtml(loc.eser)})</p>`;
+        }
+
         return `
           <article class="entry-card">
             <div class="entry-head">
@@ -533,7 +599,7 @@
             </div>
             <p class="entry-clarity">“${escapeHtml(e.clarity)}”</p>
             ${valTags}
-            ${e.echo ? `<p class="entry-echo">“${escapeHtml(e.echo.metin)}” — ${escapeHtml(e.echo.yazar)} (${escapeHtml(e.echo.eser)})</p>` : ''}
+            ${echoHtml}
           </article>
         `;
       })
@@ -541,8 +607,38 @@
   }
 
   // --- Hikmet Hazinesi ---
+  function renderCorpusFilters() {
+    const str = t();
+    const filters = [
+      { key: 'all', label: str.filterAll },
+      { key: 'starred', label: str.filterStarred },
+      { key: 'Yunus Emre', label: 'Yunus Emre' },
+      { key: 'Mevlânâ', label: currentLang === 'en' ? 'Rumi' : 'Mevlânâ' },
+      { key: 'İmam Gazâlî', label: currentLang === 'en' ? 'Al-Ghazali' : 'Gazâlî' },
+      { key: 'İbn Arabî', label: currentLang === 'en' ? 'Ibn Arabi' : 'İbn Arabî' },
+      { key: 'Hacı Bektaş-ı Velî', label: currentLang === 'en' ? 'Haci Bektash' : 'Hacı Bektaş' },
+      { key: 'Şems-i Tebrîzî', label: currentLang === 'en' ? 'Shams' : 'Şems' },
+      { key: 'Ferîdüddin Attâr', label: currentLang === 'en' ? 'Attar' : 'Attâr' },
+      { key: 'Stoa', label: str.filterStoa }
+    ];
+
+    const wrap = $('corpusFilters');
+    wrap.innerHTML = filters
+      .map((f) => `<button type="button" class="chip ${state.corpusFilter === f.key ? 'active' : ''}" data-filter="${escapeHtml(f.key)}">${escapeHtml(f.label)}</button>`)
+      .join('');
+
+    wrap.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.corpusFilter = chip.getAttribute('data-filter');
+        renderCorpusFilters();
+        renderCorpus(state.corpusFilter);
+      });
+    });
+  }
+
   function renderCorpus(filter) {
     state.corpusFilter = filter || 'all';
+    const str = t();
     const items = HIKMET_CORPUS.filter((q) => {
       if (state.corpusFilter === 'all') return true;
       if (state.corpusFilter === 'starred') return isStarred(q.id);
@@ -552,12 +648,13 @@
 
     const list = $('corpusList');
     if (items.length === 0) {
-      list.innerHTML = '<div class="empty-state">Henüz işaretlediğin bir hikmet yankısı yok. Hoşuna giden metinleri ☆ ile işaretleyebilirsin.</div>';
+      list.innerHTML = `<div class="empty-state">${escapeHtml(str.emptyStarred)}</div>`;
       return;
     }
 
     list.innerHTML = items
-      .map((q) => {
+      .map((rawQ) => {
+        const q = localizeQuote(rawQ, currentLang);
         const starred = isStarred(q.id);
         return `
           <article class="entry-card">
@@ -566,7 +663,7 @@
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="hal-badge">${escapeHtml(q.ekol)}</span>
                 <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-corpus-star="${escapeHtml(q.id)}">
-                  ${starred ? '★ İşaretli' : '☆ İşaretle'}
+                  ${starred ? str.starredBtn : str.starBtn}
                 </button>
               </div>
             </div>
@@ -606,6 +703,11 @@
   }
 
   function renderSettings() {
+    const str = t();
+    document.querySelectorAll('#settingsLangPills .chip').forEach((c) => {
+      c.classList.toggle('active', c.getAttribute('data-set-lang') === currentLang);
+    });
+
     selectProviderUi(vault.ai.provider);
     $('geminiApiKey').value = vault.ai.geminiApiKey;
     $('geminiModel').value = vault.ai.geminiModel;
@@ -620,18 +722,14 @@
     $('lockMsg').textContent = '';
 
     if (!cryptoOk) {
-      $('lockStatusDesc').textContent =
-        'Web Crypto API bu bağlamda kapalı. Yerel şifrelemeyi kullanmak için uygulamayı "node server.mjs" ile localhost üzerinden açabilirsin.';
+      $('lockStatusDesc').textContent = str.lockDescUnavailable;
     } else if (activePassphrase) {
-      $('lockStatusDesc').textContent =
-        'Defterin şu an kripto-çevik AES-256-GCM + PBKDF2-SHA512 (kuantum dayanıklı simetrik) ile şifreli. Üst menüdeki 🔒 simgesiyle istediğin an kilitleyebilirsin.';
+      $('lockStatusDesc').textContent = str.lockDescOn;
     } else {
-      $('lockStatusDesc').textContent =
-        'Parola belirlediğinde Ayna Defteri, işaretli yankılar ve API anahtarın tarayıcıda AES-256-GCM + PBKDF2-SHA512 ile şifrelenir.';
+      $('lockStatusDesc').textContent = str.lockDescOff;
     }
   }
 
-  // --- PWA Service Worker Kaydı (Yalnızca http/https üzerinde) ---
   function registerPwa() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -647,7 +745,12 @@
     $('brandBtn').addEventListener('click', () => switchView('session'));
     $('themeBtn').addEventListener('click', toggleTheme);
     $('settingsThemeBtn').addEventListener('click', toggleTheme);
+    $('langBtn').addEventListener('click', () => setLanguage(currentLang === 'tr' ? 'en' : 'tr'));
     $('quickLockBtn').addEventListener('click', lockNow);
+
+    document.querySelectorAll('#settingsLangPills .chip').forEach((chip) => {
+      chip.addEventListener('click', () => setLanguage(chip.getAttribute('data-set-lang')));
+    });
 
     $('unlockBtn').addEventListener('click', unlockVault);
     $('unlockPassInput').addEventListener('keydown', (e) => {
@@ -674,14 +777,6 @@
       });
     });
 
-    document.querySelectorAll('#corpusFilters .chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#corpusFilters .chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        renderCorpus(chip.getAttribute('data-filter'));
-      });
-    });
-
     document.querySelectorAll('#providerPills .chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         selectProviderUi(chip.getAttribute('data-provider'));
@@ -693,16 +788,16 @@
       await persistVault();
       updateModeHints();
       $('aiStatusMsg').className = 'status-ok';
-      $('aiStatusMsg').textContent = 'Ayarlar yerel olarak kaydedildi.';
+      $('aiStatusMsg').textContent = t().settingsSaved;
     });
 
     $('testAiBtn').addEventListener('click', async () => {
       const cfg = readDraftAiConfig();
       $('testAiBtn').disabled = true;
       $('aiStatusMsg').className = 'prompt-hint';
-      $('aiStatusMsg').textContent = 'Bağlantı sınanıyor...';
+      $('aiStatusMsg').textContent = t().testingConn;
       try {
-        const result = await testAiConnection(cfg);
+        const result = await testAiConnection(cfg, currentLang);
         $('aiStatusMsg').className = result.ok ? 'status-ok' : 'status-err';
         $('aiStatusMsg').textContent = result.message;
       } finally {
@@ -711,18 +806,19 @@
     });
 
     $('enableLockBtn').addEventListener('click', async () => {
+      const str = t();
       const p1 = $('newPassInput').value;
       const p2 = $('confirmPassInput').value;
       const msg = $('lockMsg');
 
       if (!p1 || p1.length < 4) {
         msg.className = 'status-err';
-        msg.textContent = 'Parola en az 4 karakter olmalıdır.';
+        msg.textContent = str.passMinErr;
         return;
       }
       if (p1 !== p2) {
         msg.className = 'status-err';
-        msg.textContent = 'Parolalar eşleşmiyor.';
+        msg.textContent = str.passMismatchErr;
         return;
       }
 
@@ -733,17 +829,15 @@
         $('confirmPassInput').value = '';
         updateModeHints();
         renderSettings();
-      } catch (err) {
+      } catch (_) {
         activePassphrase = null;
         msg.className = 'status-err';
-        msg.textContent = err.message || 'Şifreleme başlatılamadı.';
+        msg.textContent = str.lockInitErr;
       }
     });
 
     $('disableLockBtn').addEventListener('click', async () => {
-      if (!window.confirm('Yerel şifrelemeyi kaldırıp defteri kilitsiz saklamak istediğine emin misin?')) {
-        return;
-      }
+      if (!window.confirm(t().confirmDisableLock)) return;
       activePassphrase = null;
       await persistVault();
       updateModeHints();
@@ -773,7 +867,7 @@
       vault.values = merged.values;
       await persistVault();
       renderJournal();
-      setBackupStatus(`Yedek başarıyla birleştirildi (${merged.addedCount} yeni kayıt eklendi).`, false);
+      setBackupStatus(t().backupMerged(merged.addedCount), false);
     }
 
     $('toggleValuesEditorBtn').addEventListener('click', () => {
@@ -788,13 +882,14 @@
     });
 
     $('exportEncryptedBtn').addEventListener('click', async () => {
+      const str = t();
       if (!CRYPTO.isAvailable()) {
-        setBackupStatus('Web Crypto API bu bağlamda kapalı; şifreli yedek için localhost veya HTTPS gerekir.', true);
+        setBackupStatus(str.backupCryptoUnavailable, true);
         return;
       }
       const pass = $('backupPassInput').value || activePassphrase;
       if (!pass || pass.length < 4) {
-        setBackupStatus('Şifreli yedek için en az 4 karakterlik bir parola gir.', true);
+        setBackupStatus(str.backupPassMinErr, true);
         return;
       }
       try {
@@ -808,9 +903,9 @@
         const envelope = await CRYPTO.encryptJson(payload, pass);
         downloadFile(`ayna-yedek-${new Date().toISOString().slice(0, 10)}.ayna`, JSON.stringify(envelope, null, 2));
         $('backupPassInput').value = '';
-        setBackupStatus('Şifreli .ayna yedeği oluşturuldu ve indirildi.', false);
+        setBackupStatus(str.backupEncDone, false);
       } catch (err) {
-        setBackupStatus(err.message || 'Şifreli yedek oluşturulamadı.', true);
+        setBackupStatus(err.message || str.lockInitErr, true);
       }
     });
 
@@ -823,7 +918,7 @@
         values: vault.values
       };
       downloadFile(`ayna-defteri-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2));
-      setBackupStatus('Düz JSON yedeği indirildi.', false);
+      setBackupStatus(t().backupJsonDone, false);
     });
 
     $('importTriggerBtn').addEventListener('click', () => {
@@ -843,7 +938,7 @@
           state.pendingEncryptedImport = parsed;
           $('importPassInput').value = '';
           $('importPassBox').classList.remove('hidden');
-          setBackupStatus('Şifreli .ayna dosyası algılandı. Parolanı girip birleştirebilirsin.', false);
+          setBackupStatus(t().backupEncDetected, false);
           $('importPassInput').focus();
         } else {
           $('importPassBox').classList.add('hidden');
@@ -851,7 +946,7 @@
           await applyImportedBackup(parsed);
         }
       } catch (_) {
-        setBackupStatus('Dosya okunamadı; geçerli bir .ayna veya .json yedeği seç.', true);
+        setBackupStatus(t().backupReadErr, true);
       }
     });
 
@@ -866,14 +961,14 @@
         state.pendingEncryptedImport = null;
         $('importPassInput').value = '';
         $('importPassBox').classList.add('hidden');
-      } catch (err) {
-        setBackupStatus(err.message || 'Yedek parolası hatalı.', true);
+      } catch (_) {
+        setBackupStatus(t().backupWrongPass, true);
       }
     });
 
     $('clearAllBtn').addEventListener('click', async () => {
       if (vault.entries.length === 0) return;
-      if (window.confirm('Cihazındaki tüm Ayna Defteri kayıtları kalıcı olarak silinecek. Emin misin?')) {
+      if (window.confirm(t().confirmClearAll)) {
         vault.entries = [];
         await persistVault();
         renderJournal();
@@ -882,9 +977,10 @@
   }
 
   // --- Başlat ---
-  applyTheme(loadTheme());
-  initThreshold();
+  const prefs = loadPrefs();
+  applyTheme(prefs.theme);
   bindEvents();
   initVaultOnLoad();
+  applyLanguage(prefs.lang);
   registerPwa();
 })();

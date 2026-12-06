@@ -1,6 +1,6 @@
-// Doğrulanmış Kadim Hikmet Hazinesi (Zero-Hallucination Curated Corpus)
-// Kaynaklar: Yunus Emre, Mevlânâ, İmam Gazâlî, İbn Arabî, Hacı Bektaş-ı Velî,
-// Şems-i Tebrîzî, Ferîdüddin Attâr, Stoa (Epiktetos, Marcus Aurelius, Seneca)
+// Doğrulanmış Kadim Hikmet Hazinesi (TR / EN Zero-Hallucination Curated Corpus)
+// Kaynaklar: Yunus Emre, Mevlânâ (Rumi), İmam Gazâlî (Al-Ghazali), İbn Arabî,
+// Hacı Bektaş-ı Velî, Şems-i Tebrîzî, Ferîdüddin Attâr, Stoa (Epictetus, Marcus Aurelius, Seneca)
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -10,16 +10,66 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
   const HALLER = {
-    ofke: { label: 'Öfke ve Kırgınlık', short: 'öfke ve kırgınlık' },
-    onay_arayisi: { label: 'Takdir ve Onay Arayışı', short: 'onay ve görünür olma arayışı' },
-    kaygi_belirsizlik: { label: 'Kaygı ve Belirsizlik', short: 'kaygı ve belirsizlik' },
-    kayip_huzun: { label: 'Kayıp ve Hüzün', short: 'kayıp ve hüzün' },
-    kibir_haklilik: { label: 'Haklılık ve Benlik', short: 'haklılık ve benlik gerilimi' },
-    kararsizlik: { label: 'Kararsızlık ve Yön Arayışı', short: 'kararsızlık ve yön arayışı' },
-    iliski: { label: 'İlişki ve Gönül Bağı', short: 'insan ilişkileri ve gönül bağı' },
-    yalnizlik: { label: 'Yalnızlık ve Anlaşılmama', short: 'yalnızlık ve anlaşılmama' },
-    zan: { label: 'Zan ve Bakış Açısı', short: 'zan ve algı perdesi' },
-    kendini_bilme: { label: 'Kendini Bilme ve Muhasebe', short: 'kendini bilme ve muhasebe' }
+    ofke: {
+      label: 'Öfke ve Kırgınlık',
+      short: 'öfke ve kırgınlık',
+      label_en: 'Anger & Resentment',
+      short_en: 'anger and resentment'
+    },
+    onay_arayisi: {
+      label: 'Takdir ve Onay Arayışı',
+      short: 'onay ve görünür olma arayışı',
+      label_en: 'Approval & Recognition',
+      short_en: 'seeking approval and recognition'
+    },
+    kaygi_belirsizlik: {
+      label: 'Kaygı ve Belirsizlik',
+      short: 'kaygı ve belirsizlik',
+      label_en: 'Anxiety & Uncertainty',
+      short_en: 'anxiety and uncertainty'
+    },
+    kayip_huzun: {
+      label: 'Kayıp ve Hüzün',
+      short: 'kayıp ve hüzün',
+      label_en: 'Loss & Grief',
+      short_en: 'loss and sorrow'
+    },
+    kibir_haklilik: {
+      label: 'Haklılık ve Benlik',
+      short: 'haklılık ve benlik gerilimi',
+      label_en: 'Ego & Being Right',
+      short_en: 'ego and the need to be right'
+    },
+    kararsizlik: {
+      label: 'Kararsızlık ve Yön Arayışı',
+      short: 'kararsızlık ve yön arayışı',
+      label_en: 'Indecision & Direction',
+      short_en: 'indecision and seeking direction'
+    },
+    iliski: {
+      label: 'İlişki ve Gönül Bağı',
+      short: 'insan ilişkileri ve gönül bağı',
+      label_en: 'Relationships & Bond',
+      short_en: 'relationships and human connection'
+    },
+    yalnizlik: {
+      label: 'Yalnızlık ve Anlaşılmama',
+      short: 'yalnızlık ve anlaşılmama',
+      label_en: 'Solitude & Feeling Unheard',
+      short_en: 'loneliness and feeling unheard'
+    },
+    zan: {
+      label: 'Zan ve Bakış Açısı',
+      short: 'zan ve algı perdesi',
+      label_en: 'Assumption & Perception',
+      short_en: 'assumptions and perception'
+    },
+    kendini_bilme: {
+      label: 'Kendini Bilme ve Muhasebe',
+      short: 'kendini bilme ve muhasebe',
+      label_en: 'Self-Knowledge & Inquiry',
+      short_en: 'self-knowledge and quiet inquiry'
+    }
   };
 
   const HIKMET_CORPUS = [
@@ -32,6 +82,13 @@
       eser: 'Dîvân',
       metin: 'İlim ilim bilmektir, ilim kendin bilmektir. Sen kendini bilmezsin, ya nice okumaktır.',
       tefekkur: 'Bugün dışarıda aradığın cevabın hangi parçası aslında kendi içinde sessizce bekliyor?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'Knowledge is to know truly; knowledge is to know yourself. If you do not know yourself, what is the use of all your reading?',
+        tefekkur: 'What part of the answer you are searching for outside is already waiting quietly within you?'
+      },
       haller: ['kendini_bilme', 'kibir_haklilik', 'kararsizlik'],
       esik: true
     },
@@ -43,6 +100,13 @@
       eser: 'Dîvân',
       metin: 'Bir kez gönül yıktın ise, bu kıldığın namaz değil.',
       tefekkur: 'Haklı çıkmak uğruna bugün kırılmaya yüz tutan bir gönül var mı?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'If you have broken even a single heart, the prayer you offer is not true prayer.',
+        tefekkur: 'Is a heart close to being bruised today merely for the sake of winning an argument?'
+      },
       haller: ['ofke', 'kibir_haklilik', 'iliski'],
       esik: false
     },
@@ -54,6 +118,13 @@
       eser: 'Dîvân',
       metin: 'Ben gelmedim da\'vî için, benim işim sevi için. Dostun evi gönüllerdir, gönüller yapmaya geldim.',
       tefekkur: 'Bu meselede davacı mı olmak istiyorsun, yoksa onarıcı mı?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'I did not come here for contention; my work is love. The Beloved\'s home is the human heart — I came to mend hearts.',
+        tefekkur: 'In this moment, do you want to act as a prosecutor or as a healer?'
+      },
       haller: ['ofke', 'iliski', 'yalnizlik'],
       esik: true
     },
@@ -65,6 +136,13 @@
       eser: 'Dîvân',
       metin: 'Yaratılanı hoş gör, Yaratandan ötürü.',
       tefekkur: 'Karşındakinin kusurunun ötesinde, onun da senin gibi kırılgan bir insan olduğunu görebiliyor musun?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'Look kindly upon what is created, for the sake of the Creator.',
+        tefekkur: 'Beyond their flaw, can you see that the other person is as fragile and human as you?'
+      },
       haller: ['ofke', 'iliski', 'zan'],
       esik: false
     },
@@ -76,6 +154,13 @@
       eser: 'Dîvân',
       metin: 'Dervişlik olsaydı tâc ile hırka, biz dahi alırdık otuza kırka.',
       tefekkur: 'Dışarıdan nasıl göründüğünle içeride gerçekte kim olduğun arasındaki mesafe ne kadar?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'If being a dervish were merely a robe and crown, anyone could buy them in the market.',
+        tefekkur: 'How wide is the distance between how you appear outside and who you truly are within?'
+      },
       haller: ['onay_arayisi', 'kibir_haklilik', 'kendini_bilme'],
       esik: false
     },
@@ -87,11 +172,18 @@
       eser: 'Dîvân',
       metin: 'Söz ola kese savaşı, söz ola bitire başı; söz ola ağulu aşı bal ile yağ ede bir söz.',
       tefekkur: 'Söylemek üzere olduğun söz bir düğümü çözecek mi, yoksa yeni bir yara mı açacak?',
+      en: {
+        yazar: 'Yunus Emre',
+        ekol: 'Sufism',
+        eser: 'Divan',
+        metin: 'A word can end a war, a word can cost a head; a single word can turn bitter poison into honey and butter.',
+        tefekkur: 'Will the word you are about to speak untie a knot, or open a new wound?'
+      },
       haller: ['ofke', 'iliski', 'kararsizlik'],
       esik: false
     },
 
-    // --- MEVLÂNÂ CELÂLEDDÎN-İ RÛMÎ (6) ---
+    // --- MEVLÂNÂ / RUMI (6) ---
     {
       id: 'mevlana-01',
       yazar: 'Mevlânâ',
@@ -100,6 +192,13 @@
       eser: 'Mesnevî, Cilt 2',
       metin: 'Ey kardeş, sen yalnızca düşünceden ibaretsin; geri kalanın et ve kemiktir. Gül düşünürsen gülistan olursun, diken düşünürsen dikenlik.',
       tefekkur: 'Zihninde bugün en çok hangi düşünceyi besliyorsun: şifayı mı, kırgınlığı mı?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Masnavi, Book II',
+        metin: 'O brother, you are your thought alone; the rest is bone and fiber. If your thought is a rose, you are a rose garden; if a thorn, you are fuel for the fire.',
+        tefekkur: 'Which thought are you feeding most today — healing or grievance?'
+      },
       haller: ['zan', 'kaygi_belirsizlik', 'ofke'],
       esik: true
     },
@@ -111,6 +210,13 @@
       eser: 'Fîhi Mâ Fîh',
       metin: 'İnsan büyük bir şeydir ve içinde her şey yazılıdır; fakat karanlıklar ve perdeler bırakmaz ki içindeki o ilmi okusun.',
       tefekkur: 'Şu an kendi berraklığını örten en kalın perde hangisi: acele mi, korku mu, önyargı mı?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Fihi Ma Fih (Discourses)',
+        metin: 'A human being is a vast text in which everything is written, yet veils and shadows keep us from reading what is already inside.',
+        tefekkur: 'Which veil is thickest over your clarity right now — haste, fear, or assumption?'
+      },
       haller: ['kendini_bilme', 'kararsizlik', 'zan'],
       esik: true
     },
@@ -122,6 +228,13 @@
       eser: 'Fîhi Mâ Fîh',
       metin: 'Senin aradığın şey de seni aramaktadır.',
       tefekkur: 'Eksiklik hissettiğin şeyin peşinden koştururken, aslında sana doğru yaklaşanı fark ediyor musun?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Fihi Ma Fih (Discourses)',
+        metin: 'What you seek is also seeking you.',
+        tefekkur: 'While chasing what feels missing, are you noticing what is already moving toward you?'
+      },
       haller: ['yalnizlik', 'kayip_huzun', 'kararsizlik'],
       esik: false
     },
@@ -133,6 +246,13 @@
       eser: 'Mesnevî, Cilt 1',
       metin: 'Aynanın saf ve parlak olması için önce yüzündeki pasın silinmesi gerekir.',
       tefekkur: 'Kalbinin aynasını bugün en çok hangi eski kırgınlık ya da beklenti bulandırıyor?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Masnavi, Book I',
+        metin: 'For a mirror to reflect purely, the rust on its surface must first be polished away.',
+        tefekkur: 'What old grievance or expectation is clouding the mirror of your heart today?'
+      },
       haller: ['kendini_bilme', 'kayip_huzun', 'zan'],
       esik: true
     },
@@ -144,6 +264,13 @@
       eser: 'Mesnevî (Ayna Bahsi)',
       metin: 'İnsan insanın aynasıdır; karşındakinde seni en çok öfkelendiren şey, çoğu kez kendi gönlünün gölgesidir.',
       tefekkur: 'Başkasında tahammül edemediğin bu özellik, senin içinde hangi bastırılmış yere dokunuyor?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Masnavi (Mirror Passage)',
+        metin: 'One human being is a mirror to another; what angers you most in someone else is often a shadow of your own heart.',
+        tefekkur: 'Where inside yourself does this trait you resent in another touch an unexamined nerve?'
+      },
       haller: ['ofke', 'iliski', 'zan'],
       esik: false
     },
@@ -155,11 +282,18 @@
       eser: 'Mesnevî, Cilt 3',
       metin: 'İçindeki susuzluk olmasaydı, suyu nereden arardın? Dert, insanı uykudan uyandıran bir habercidir.',
       tefekkur: 'Bugün seni rahatsız eden bu daralma, hayatında neyi uyandırmaya çalışıyor olabilir?',
+      en: {
+        yazar: 'Rumi',
+        ekol: 'Sufism',
+        eser: 'Masnavi, Book III',
+        metin: 'Without thirst inside you, why would you ever look for water? Pain is a messenger that wakes us from sleep.',
+        tefekkur: 'What might today\'s discomfort be trying to awaken in your life?'
+      },
       haller: ['kayip_huzun', 'kaygi_belirsizlik', 'yalnizlik'],
       esik: false
     },
 
-    // --- İMAM GAZÂLÎ (5) ---
+    // --- İMAM GAZÂLÎ / AL-GHAZALI (5) ---
     {
       id: 'gazali-01',
       yazar: 'İmam Gazâlî',
@@ -168,6 +302,13 @@
       eser: 'Kimyâ-yı Saâdet',
       metin: 'Kendini bilmeyen, hakikati nasıl bilsin? Kalbin en büyük perdesi, fark edilmeden büyüyen kendi arzularıdır.',
       tefekkur: 'Şu an ihtiyaç sandığın şey gerçekten bir ihtiyaç mı, yoksa alışılmış bir arzu mu?',
+      en: {
+        yazar: 'Al-Ghazali',
+        ekol: 'Wisdom & Self-Audit',
+        eser: 'The Alchemy of Happiness',
+        metin: 'How can one who does not know themselves know the truth? The heart\'s thickest veil is its own unexamined desires.',
+        tefekkur: 'Is what you feel you need right now a true need, or simply an unexamined craving?'
+      },
       haller: ['kendini_bilme', 'onay_arayisi', 'kibir_haklilik'],
       esik: true
     },
@@ -179,6 +320,13 @@
       eser: 'İhyâ-u Ulûmi\'d-Dîn (Öfke Bahsi)',
       metin: 'Öfke, aklın ışığını örten bir ateştir; o ateş dinmeden verilen hüküm adaletten uzak düşer.',
       tefekkur: 'Şimdi değil de yarın sabah sakin kafayla karar versen, aynı tepkiyi verir miydin?',
+      en: {
+        yazar: 'Al-Ghazali',
+        ekol: 'Wisdom & Self-Audit',
+        eser: 'Ihya Ulum al-Din (On Anger)',
+        metin: 'Anger is a fire that blinds the light of reason; any judgment made before the fire cools drifts far from justice.',
+        tefekkur: 'If you waited until tomorrow morning with a calm mind, would you respond the same way?'
+      },
       haller: ['ofke', 'kararsizlik', 'iliski'],
       esik: false
     },
@@ -190,6 +338,13 @@
       eser: 'İhyâ-u Ulûmi\'d-Dîn (İhlâs ve Riyâ)',
       metin: 'İnsanların övgüsüne bağlanan kalp, onların sessizliğiyle sarsılır; gerçek özgürlük, niyetin yalnızca hakikate dönmesidir.',
       tefekkur: 'Kimse alkışlamasa ve kimse görmese, bu eylemi yine aynı özenle yapar mıydın?',
+      en: {
+        yazar: 'Al-Ghazali',
+        ekol: 'Wisdom & Self-Audit',
+        eser: 'Ihya Ulum al-Din (On Sincerity)',
+        metin: 'A heart tethered to people\'s praise is shaken by their silence; true freedom begins when intention turns solely toward truth.',
+        tefekkur: 'If no one applauded and no one watched, would you still do this with the same care?'
+      },
       haller: ['onay_arayisi', 'kibir_haklilik', 'kaygi_belirsizlik'],
       esik: false
     },
@@ -201,6 +356,13 @@
       eser: 'İhyâ-u Ulûmi\'d-Dîn (Murâkabe ve Muhâsebe)',
       metin: 'Günün sonunda nefsini sessizce hesaba çekmek, yarının pişmanlığını bugünden söndürmektir.',
       tefekkur: 'Bugünü dürüstçe tarttığında, kendine teşekkür edeceğin ve düzelteceğin tek şey ne?',
+      en: {
+        yazar: 'Al-Ghazali',
+        ekol: 'Wisdom & Self-Audit',
+        eser: 'Ihya Ulum al-Din (On Vigilance)',
+        metin: 'Holding yourself quietly to account at day\'s end extinguishes tomorrow\'s regret today.',
+        tefekkur: 'Weighing today honestly, what is one thing to thank yourself for and one thing to mend?'
+      },
       haller: ['kendini_bilme', 'kararsizlik', 'kayip_huzun'],
       esik: true
     },
@@ -212,11 +374,18 @@
       eser: 'Eyyühe\'l-Veled',
       metin: 'Amelsiz ilim yük gibidir; insan bildiği tek bir hakikati hayatına indirmediği sürece yalnızca söz biriktirir.',
       tefekkur: 'Zaten bildiğin ama ertelediğin hangi küçük doğruyu bugün hayata geçirebilirsin?',
+      en: {
+        yazar: 'Al-Ghazali',
+        ekol: 'Wisdom & Self-Audit',
+        eser: 'Letter to a Disciple',
+        metin: 'Knowledge without action is mere weight; until you live even one truth you already know, you only collect words.',
+        tefekkur: 'What small truth do you already know yet keep postponing in practice?'
+      },
       haller: ['kararsizlik', 'kendini_bilme', 'kibir_haklilik'],
       esik: false
     },
 
-    // --- MUHYİDDÎN İBN ARABÎ (4) ---
+    // --- İBN ARABÎ (4) ---
     {
       id: 'ibnarabi-01',
       yazar: 'İbn Arabî',
@@ -225,6 +394,13 @@
       eser: 'Füsûsu\'l-Hikem',
       metin: 'Suyun rengi, içine girdiği kabın rengidir.',
       tefekkur: 'Olayı olduğu gibi mi görüyorsun, yoksa kendi kabının rengine boyayarak mı?',
+      en: {
+        yazar: 'Ibn Arabi',
+        ekol: 'Contemplative Wisdom',
+        eser: 'The Bezels of Wisdom',
+        metin: 'The color of water is the color of the vessel that holds it.',
+        tefekkur: 'Are you seeing the event as it is, or dyed by the color of your own vessel?'
+      },
       haller: ['zan', 'iliski', 'kibir_haklilik'],
       esik: true
     },
@@ -236,6 +412,13 @@
       eser: 'Füsûsu\'l-Hikem',
       metin: 'İnsan, kendi zihninin çizdiği dar kalıba hapsolduğunda, hakikatin geriye kalan yüzünü inkâr etmeye başlar.',
       tefekkur: 'Kesin doğru sandığın yargının dışında, henüz görmediğin başka bir yüz olabilir mi?',
+      en: {
+        yazar: 'Ibn Arabi',
+        ekol: 'Contemplative Wisdom',
+        eser: 'The Bezels of Wisdom',
+        metin: 'When a person is confined to a single rigid knot of belief, they begin denying every other face of reality.',
+        tefekkur: 'Outside the judgment you are certain of, what other face of this situation remains unseen?'
+      },
       haller: ['zan', 'kibir_haklilik', 'kararsizlik'],
       esik: false
     },
@@ -247,6 +430,13 @@
       eser: 'el-Fütûhâtü\'l-Mekkiyye',
       metin: 'Kalp, sürekli hâlden hâle dönen bir aynadır; ona düşen her sarsıntı, dar bir kalıbı genişletmek için gelir.',
       tefekkur: 'Yaşadığın bu darlık seni küçültmeye mi, yoksa kalbini genişletmeye mi geldi?',
+      en: {
+        yazar: 'Ibn Arabi',
+        ekol: 'Contemplative Wisdom',
+        eser: 'The Meccan Revelations',
+        metin: 'The heart is a mirror in constant turning; every tremor that enters it arrives to widen a narrow mold.',
+        tefekkur: 'Did this constriction come to shrink you, or to stretch your heart wider?'
+      },
       haller: ['kayip_huzun', 'kaygi_belirsizlik', 'yalnizlik'],
       esik: false
     },
@@ -258,6 +448,13 @@
       eser: 'el-Fütûhâtü\'l-Mekkiyye',
       metin: 'Kendini bilmek, kendi sınırını ve aczini dürüstçe görmekten başlar.',
       tefekkur: 'Bugün gücünün yetmediğini kabul edip bırakman gereken yük hangisi?',
+      en: {
+        yazar: 'Ibn Arabi',
+        ekol: 'Contemplative Wisdom',
+        eser: 'The Meccan Revelations',
+        metin: 'Self-knowledge begins with honestly recognizing your own limits and vulnerability.',
+        tefekkur: 'What weight beyond your strength can you honestly acknowledge and set down today?'
+      },
       haller: ['kaygi_belirsizlik', 'kibir_haklilik', 'kendini_bilme'],
       esik: false
     },
@@ -271,6 +468,13 @@
       eser: 'Makâlât',
       metin: 'Eline, beline, diline sahip ol.',
       tefekkur: 'Bugün kontrolünü en çabuk kaybettiğin yer hangisi: dilin mi, öfken mi, dürtülerin mi?',
+      en: {
+        yazar: 'Haci Bektash Veli',
+        ekol: 'Anatolian Wisdom',
+        eser: 'Makalat',
+        metin: 'Be master of your hands, your impulses, and your tongue.',
+        tefekkur: 'Where do you lose your steadiness fastest today — in your words, your anger, or your impulses?'
+      },
       haller: ['ofke', 'kibir_haklilik', 'kendini_bilme'],
       esik: true
     },
@@ -282,6 +486,13 @@
       eser: 'Makâlât',
       metin: 'İncinsen de incitme.',
       tefekkur: 'İncinmiş olmak, karşılık olarak bir başkasını incitmeyi haklı kılar mı?',
+      en: {
+        yazar: 'Haci Bektash Veli',
+        ekol: 'Anatolian Wisdom',
+        eser: 'Makalat',
+        metin: 'Even when you are hurt, do not hurt in return.',
+        tefekkur: 'Does having been wounded justify passing that wound along to someone else?'
+      },
       haller: ['ofke', 'iliski', 'kayip_huzun'],
       esik: true
     },
@@ -293,6 +504,13 @@
       eser: 'Makâlât',
       metin: 'Ne ararsan kendinde ara; hararet nardadır, sacda değildir.',
       tefekkur: 'Dış koşulları suçlamayı bir an bıraksan, kendi içinde dönüştürebileceğin ilk şey ne?',
+      en: {
+        yazar: 'Haci Bektash Veli',
+        ekol: 'Anatolian Wisdom',
+        eser: 'Makalat',
+        metin: 'Whatever you seek, seek it within yourself; the heat belongs to the fire, not the pan.',
+        tefekkur: 'If you paused blaming external circumstances, what is the first thing within you that could shift?'
+      },
       haller: ['kendini_bilme', 'yalnizlik', 'kararsizlik'],
       esik: false
     },
@@ -304,6 +522,13 @@
       eser: 'Makâlât',
       metin: 'Düşmanının dahi insan olduğunu unutma.',
       tefekkur: 'Sana zorluk çıkaran kişinin hikâyesinde görmezden geldiğin bir acı olabilir mi?',
+      en: {
+        yazar: 'Haci Bektash Veli',
+        ekol: 'Anatolian Wisdom',
+        eser: 'Makalat',
+        metin: 'Never forget that even your adversary is a human being.',
+        tefekkur: 'Could there be an unseen pain in the story of the person troubling you right now?'
+      },
       haller: ['ofke', 'iliski', 'zan'],
       esik: false
     },
@@ -317,6 +542,13 @@
       eser: 'Makâlât',
       metin: 'Söz, söyleyenden çok dinleyenin kabına göre şekil alır; hakikat, kulağı açık olmayana gürültü gibi gelir.',
       tefekkur: 'Şu an gerçekten anlamak için mi dinliyorsun, yoksa cevap yetiştirmek için mi?',
+      en: {
+        yazar: 'Shams of Tabriz',
+        ekol: 'Sufism',
+        eser: 'Makalat (Discourses)',
+        metin: 'Words take shape less from the speaker than from the listener\'s vessel; truth sounds like noise to a closed ear.',
+        tefekkur: 'Are you listening right now to understand, or merely waiting to reply?'
+      },
       haller: ['iliski', 'zan', 'kibir_haklilik'],
       esik: false
     },
@@ -328,6 +560,13 @@
       eser: 'Makâlât',
       metin: 'İnsanın içi dışına uymuyorsa, en güzel söz bile kalbe ağır bir yük olur.',
       tefekkur: 'Dışarıya gösterdiğin yüz ile içinde yaşadığın hâl arasında neyi gizliyorsun?',
+      en: {
+        yazar: 'Shams of Tabriz',
+        ekol: 'Sufism',
+        eser: 'Makalat (Discourses)',
+        metin: 'When your outer appearance contradicts your inner state, even the finest words become a heavy weight on the heart.',
+        tefekkur: 'What are you hiding between the face you show the world and what you actually feel inside?'
+      },
       haller: ['onay_arayisi', 'kendini_bilme', 'yalnizlik'],
       esik: false
     },
@@ -339,6 +578,13 @@
       eser: 'Makâlât',
       metin: 'Kendi kusurunu görenin gözü, başkasının ayıbını saymaya vakit bulamaz.',
       tefekkur: 'Başkasında eleştirdiğin bu tutumun küçük bir izi sende de var mı?',
+      en: {
+        yazar: 'Shams of Tabriz',
+        ekol: 'Sufism',
+        eser: 'Makalat (Discourses)',
+        metin: 'The eye that truly sees its own flaws has no spare time to tally the faults of others.',
+        tefekkur: 'Is there a quiet trace inside you of the very habit you are criticizing in someone else?'
+      },
       haller: ['ofke', 'kibir_haklilik', 'iliski'],
       esik: false
     },
@@ -352,6 +598,13 @@
       eser: 'Mantıku\'t-Tayr',
       metin: 'Yedi vadiyi aşıp Simurg\'u aramaya giden otuz kuş, menzile vardıklarında aynada kendilerini gördüler.',
       tefekkur: 'Uzakta ve gelecekte sandığın huzur, aslında kendi varlığında ne zamandır seni bekliyor?',
+      en: {
+        yazar: 'Farid ud-Din Attar',
+        ekol: 'Sufism',
+        eser: 'The Conference of the Birds',
+        metin: 'After crossing seven valleys in search of the Simurgh, the thirty birds arrived at last and saw themselves in the mirror.',
+        tefekkur: 'How long has the peace you imagine in the distant future been waiting inside your own presence?'
+      },
       haller: ['kendini_bilme', 'yalnizlik', 'kararsizlik'],
       esik: true
     },
@@ -363,6 +616,13 @@
       eser: 'Mantıku\'t-Tayr',
       metin: 'Yola çıkmayan, yalnızca mazeretlerin gölgesinde oturur; her bahane, korkunun süslü bir adıdır.',
       tefekkur: 'Ertelediğin bu kararda öne sürdüğün gerekçe gerçek bir engel mi, yoksa korkunun kılığı mı?',
+      en: {
+        yazar: 'Farid ud-Din Attar',
+        ekol: 'Sufism',
+        eser: 'The Conference of the Birds',
+        metin: 'Those who never set out sit only in the shade of excuses; every excuse is fear dressed in fine words.',
+        tefekkur: 'In the decision you keep delaying, is your reason a real barrier or fear in disguise?'
+      },
       haller: ['kararsizlik', 'kaygi_belirsizlik', 'onay_arayisi'],
       esik: false
     },
@@ -374,11 +634,18 @@
       eser: 'Tezkiretü\'l-Evliyâ',
       metin: 'Gönül, dünyayı içine doldurdukça daralır; fazlalıkları bıraktıkça genişler.',
       tefekkur: 'Bugün elinde sıkıca tuttuğun hangi fazlalığı bıraksan nefesin açılır?',
+      en: {
+        yazar: 'Farid ud-Din Attar',
+        ekol: 'Sufism',
+        eser: 'Memorial of the Friends',
+        metin: 'The heart narrows as it hoards the world, and widens as it lets go of excess.',
+        tefekkur: 'What unnecessary burden are you gripping tightly that, once released, would let you breathe again?'
+      },
       haller: ['kayip_huzun', 'kaygi_belirsizlik', 'onay_arayisi'],
       esik: false
     },
 
-    // --- STOA: EPİKTETOS (6) ---
+    // --- STOA: EPİKTETOS / EPICTETUS (6) ---
     {
       id: 'epiktetos-01',
       yazar: 'Epiktetos',
@@ -387,6 +654,13 @@
       eser: 'Enkhiridion, §5',
       metin: 'İnsanları rahatsız eden olayların kendisi değil, o olaylar hakkında kurdukları yargılardır.',
       tefekkur: 'Olayın çıplak gerçeği ile ona eklediğin yorumu birbirinden ayırsan geriye ne kalır?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Enchiridion, §5',
+        metin: 'People are disturbed not by events themselves, but by the judgments they form about them.',
+        tefekkur: 'If you separated the bare facts from the story you added to them, what would remain?'
+      },
       haller: ['zan', 'ofke', 'kaygi_belirsizlik'],
       esik: true
     },
@@ -398,6 +672,13 @@
       eser: 'Enkhiridion, §1',
       metin: 'Bazı şeyler elimizdedir, bazı şeyler değildir. Elimizde olmayanı zorlamaya kalktığımız an huzursuzluk ve esaret başlar.',
       tefekkur: 'Bu durumda kontrol edemediğin parçayı bırakıp yalnızca elinde olana dönmek neyi değiştirir?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Enchiridion, §1',
+        metin: 'Some things are within our control and others are not. Suffering begins the moment we try to force what is not ours to control.',
+        tefekkur: 'What shifts if you release what is outside your control and tend solely to what is in your hands?'
+      },
       haller: ['kaygi_belirsizlik', 'kararsizlik', 'kayip_huzun'],
       esik: false
     },
@@ -409,6 +690,13 @@
       eser: 'Enkhiridion, §23',
       metin: 'Başkalarının seni övmesine ya da yermesine muhtaç kaldığın sürece kendi hayatının efendisi olamazsın.',
       tefekkur: 'Başkalarının alkışı kesildiğinde de ayakta kalabilen öz değerin neye dayanıyor?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Enchiridion, §23',
+        metin: 'As long as you depend on others to praise or blame you, you are not the master of your own life.',
+        tefekkur: 'What does your self-worth stand on when the applause stops?'
+      },
       haller: ['onay_arayisi', 'kibir_haklilik', 'kendini_bilme'],
       esik: false
     },
@@ -420,6 +708,13 @@
       eser: 'Enkhiridion, §11',
       metin: 'Hiçbir şey için "onu kaybettim" deme; "emaneti geri verdim" de.',
       tefekkur: 'Sahip olduğunu sandığın şeyleri birer emanet gibi görsen, bugünkü tutunman nasıl hafiflerdi?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Enchiridion, §11',
+        metin: 'Never say of anything, "I have lost it," but rather, "I have returned what was entrusted to me."',
+        tefekkur: 'If you viewed what you hold as a temporary trust rather than a possession, how would your grip soften?'
+      },
       haller: ['kayip_huzun', 'kaygi_belirsizlik', 'iliski'],
       esik: false
     },
@@ -431,6 +726,13 @@
       eser: 'Söylevler, II.17',
       metin: 'İnsanın zaten bildiğini sandığı şeyi öğrenmesi mümkün değildir.',
       tefekkur: 'Bu konuda yanılma ihtimaline gerçekten ne kadar yer açabiliyorsun?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Discourses, II.17',
+        metin: 'It is impossible for a person to begin learning what they think they already know.',
+        tefekkur: 'How much room are you genuinely leaving for the possibility that you might be mistaken?'
+      },
       haller: ['kibir_haklilik', 'zan', 'kendini_bilme'],
       esik: false
     },
@@ -442,6 +744,13 @@
       eser: 'Enkhiridion, §43',
       metin: 'Her şeyin iki kulpu vardır: biri taşınabilir, diğeri taşınamaz. Haksızlık kulpundan değil, kardeşlik kulpundan tut.',
       tefekkur: 'Yaşadığın bu gerginliğe öfke kulpundan değil de anlayış kulpundan baksan ne görürsün?',
+      en: {
+        yazar: 'Epictetus',
+        ekol: 'Stoicism',
+        eser: 'Enchiridion, §43',
+        metin: 'Everything has two handles: one by which it can be carried and one by which it cannot. Hold it by the handle of kinship, not grievance.',
+        tefekkur: 'What changes if you pick up this tension by the handle of understanding instead of resentment?'
+      },
       haller: ['ofke', 'iliski', 'zan'],
       esik: false
     },
@@ -455,6 +764,13 @@
       eser: 'Kendime Düşünceler, 8.47',
       metin: 'Dışarıdan gelen bir şey seni üzüyorsa, acı veren o şey değil senin ona verdiğin hükümdür; bunu şimdi geri çekmek ise elindedir.',
       tefekkur: 'Acıyı büyüten o sert hükmü şu an geri çeksen, içinde ne kadar yer açılır?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 8.47',
+        metin: 'If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it — and this you have the power to revoke right now.',
+        tefekkur: 'How much inner space opens if you withdraw the harsh verdict amplifying this pain?'
+      },
       haller: ['ofke', 'zan', 'kayip_huzun'],
       esik: false
     },
@@ -466,6 +782,13 @@
       eser: 'Kendime Düşünceler, 5.16',
       metin: 'Zihninde sıkça tuttuğun düşünceler neyse, ruhunun rengi de ona boyanır.',
       tefekkur: 'Son bir haftadır zihninde en sık dönen cümle ruhunu hangi renge boyuyor?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 5.16',
+        metin: 'The soul becomes dyed with the color of its habitual thoughts.',
+        tefekkur: 'What color has the most repeated thought in your mind dyed your spirit this past week?'
+      },
       haller: ['zan', 'kaygi_belirsizlik', 'kendini_bilme'],
       esik: true
     },
@@ -477,6 +800,13 @@
       eser: 'Kendime Düşünceler, 10.16',
       metin: 'İyi bir insanın nasıl olması gerektiğini tartışmayı bırak; öyle ol.',
       tefekkur: 'Konuşmayı ve analiz etmeyi bırakıp bugün fiilen uygulayabileceğin tek erdem hangisi?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 10.16',
+        metin: 'Waste no more time arguing about what a good person should be. Be one.',
+        tefekkur: 'Setting analysis aside, what single virtue can you quietly practice in action today?'
+      },
       haller: ['kararsizlik', 'kibir_haklilik', 'kendini_bilme'],
       esik: false
     },
@@ -488,6 +818,13 @@
       eser: 'Kendime Düşünceler, 2.1',
       metin: 'Bugün kibirli, nankör ya da öfkeli insanlarla karşılaşabilirsin; ama onların yaptıkları senin içindeki iyiliği lekeleyemez.',
       tefekkur: 'Başkasının kabalığına rağmen kendi vakarını ve iyiliğini korumak elinde değil mi?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 2.1',
+        metin: 'Today you may meet arrogance, ingratitude, or anger — yet none of it can stain your own integrity unless you allow it.',
+        tefekkur: 'Even facing someone else\'s harshness, isn\'t protecting your own steadiness still in your hands?'
+      },
       haller: ['ofke', 'iliski', 'onay_arayisi'],
       esik: false
     },
@@ -499,6 +836,13 @@
       eser: 'Kendime Düşünceler, 4.3',
       metin: 'İnsanlar dağlarda, kıyılarda sığınak arar; oysa insanın kendi ruhundan daha sakin ve huzurlu hiçbir sığınağı yoktur.',
       tefekkur: 'Dışarısı susmadığında, kendi içinde dönebileceğin sessiz bir alanın var mı?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 4.3',
+        metin: 'People seek retreats in the mountains or by the sea, yet nowhere can a person find a quieter refuge than within their own soul.',
+        tefekkur: 'When the outer world will not quiet down, where is the still room inside you that you can return to?'
+      },
       haller: ['yalnizlik', 'kaygi_belirsizlik', 'kendini_bilme'],
       esik: true
     },
@@ -510,6 +854,13 @@
       eser: 'Kendime Düşünceler, 5.20',
       metin: 'Yolun önündeki engel, yolun kendisi haline gelir.',
       tefekkur: 'Bugün karşına çıkan bu direnç, sende hangi sabrı ya da beceriyi büyütmek için duruyor?',
+      en: {
+        yazar: 'Marcus Aurelius',
+        ekol: 'Stoicism',
+        eser: 'Meditations, 5.20',
+        metin: 'What stands in the way becomes the way.',
+        tefekkur: 'What patience or strength might today\'s resistance be quietly asking you to grow?'
+      },
       haller: ['kararsizlik', 'kayip_huzun', 'kaygi_belirsizlik'],
       esik: false
     },
@@ -523,6 +874,13 @@
       eser: 'Lucilius\'a Mektuplar, 13.4',
       metin: 'Gerçeklikten çok hayal gücümüzde acı çekeriz.',
       tefekkur: 'Korktuğun senaryoların kaçı gerçekten yaşandı, kaçı yalnızca zihninin kurgusu?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'Letters to Lucilius, 13.4',
+        metin: 'We suffer more often in imagination than in reality.',
+        tefekkur: 'How much of what you fear right now has actually happened, and how much is rehearsal in your mind?'
+      },
       haller: ['kaygi_belirsizlik', 'zan', 'yalnizlik'],
       esik: true
     },
@@ -534,6 +892,13 @@
       eser: 'Yaşamın Kısalığı Üzerine, 1.3',
       metin: 'Zamanımız az değil; çoğu zaman onu boşa harcadığımız için az sanırız.',
       tefekkur: 'Bugün vaktini en çok hangi kaygı, tartışma veya dikkat dağıtıcıya kaptırdın?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'On the Shortness of Life, 1.3',
+        metin: 'It is not that we have a short time to live, but that we waste much of it.',
+        tefekkur: 'Which worry, argument, or distraction quietly claimed most of your hours today?'
+      },
       haller: ['kararsizlik', 'kendini_bilme', 'onay_arayisi'],
       esik: false
     },
@@ -545,6 +910,13 @@
       eser: 'Lucilius\'a Mektuplar, 28',
       metin: 'İnsan kendi içinde barışık değilse, ne yer değiştirmekle ne de kalabalıklar içinde huzur bulabilir.',
       tefekkur: 'Kaçmaya çalıştığın huzursuzluk mekânda mı, yoksa yanında taşıdığın zihinde mi?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'Letters to Lucilius, 28',
+        metin: 'Changing places will not bring peace to a mind at war with itself, for you carry yourself wherever you go.',
+        tefekkur: 'Does the restlessness you want to escape live in your surroundings, or in the mind you carry?'
+      },
       haller: ['yalnizlik', 'kayip_huzun', 'kendini_bilme'],
       esik: false
     },
@@ -556,6 +928,13 @@
       eser: 'Öfke Üzerine, II.29',
       metin: 'Öfkenin en büyük ilacı ertelemektir; ilk anın ateşi geçsin diye zaman kazan.',
       tefekkur: 'Tepki vermeden önce yalnızca on dakika sussan, söyleyeceğin söz nasıl değişir?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'On Anger, II.29',
+        metin: 'The greatest remedy for anger is delay — buy time so the first heat can subside.',
+        tefekkur: 'If you paused in silence for just ten minutes before answering, how would your words change?'
+      },
       haller: ['ofke', 'iliski', 'kararsizlik'],
       esik: false
     },
@@ -567,6 +946,13 @@
       eser: 'Lucilius\'a Mektuplar, 7.8',
       metin: 'Kendi içine çekil; kendini alkışlatmak için değil, daha iyi bir insan olmak için yaşa.',
       tefekkur: 'Bugünkü çaban gösteri için mi, yoksa gerçekten olgunlaşmak için mi?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'Letters to Lucilius, 7.8',
+        metin: 'Retire into yourself as much as you can; live not to earn applause, but to become a truer person.',
+        tefekkur: 'Is your effort today aimed at performance, or at quiet inner growth?'
+      },
       haller: ['onay_arayisi', 'yalnizlik', 'kendini_bilme'],
       esik: false
     },
@@ -578,10 +964,42 @@
       eser: 'Lucilius\'a Mektuplar, 101.9',
       metin: 'Geleceğe dair bitmeyen bekleyiş, insanın elindeki bugünü yaşamasına en büyük engeldir.',
       tefekkur: 'Yarının hesabını bir kenara bırakıp şu anın hakkını nasıl verebilirsin?',
+      en: {
+        yazar: 'Seneca',
+        ekol: 'Stoicism',
+        eser: 'Letters to Lucilius, 101.9',
+        metin: 'The greatest obstacle to living is expectancy, which hangs upon tomorrow and loses today.',
+        tefekkur: 'Setting aside tomorrow\'s scorekeeping, how can you fully meet the hour in front of you?'
+      },
       haller: ['kaygi_belirsizlik', 'kararsizlik', 'kayip_huzun'],
       esik: false
     }
   ];
 
-  return { HALLER, HIKMET_CORPUS };
+  function localizeQuote(quote, lang) {
+    if (!quote) return null;
+    if (lang === 'en' && quote.en) {
+      return {
+        ...quote,
+        yazar: quote.en.yazar,
+        ekol: quote.en.ekol,
+        eser: quote.en.eser,
+        metin: quote.en.metin,
+        tefekkur: quote.en.tefekkur
+      };
+    }
+    return quote;
+  }
+
+  function getHalLabel(halKey, lang) {
+    const h = HALLER[halKey] || HALLER.kendini_bilme;
+    return lang === 'en' ? h.label_en : h.label;
+  }
+
+  function getHalShort(halKey, lang) {
+    const h = HALLER[halKey] || HALLER.kendini_bilme;
+    return lang === 'en' ? h.short_en : h.short;
+  }
+
+  return { HALLER, HIKMET_CORPUS, localizeQuote, getHalLabel, getHalShort };
 }));
