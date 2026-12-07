@@ -1265,6 +1265,190 @@
       ],
       "esik": false,
       "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Halk içre bir âyîneyim' gazeli, 4. beyit."
+    },
+    {
+      "id": "konevi-01",
+      "yazar": "Sadreddin Konevî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "en-Nusûs",
+      "metin": "İnsanların zanları, itikatları ve tasavvurları kendi hâllerinden ibarettir; keşif ve basiret dedikleri şey ise çokluk kayıtlarından arındıkları anda gönüllerinin hâlidir.",
+      "tefekkur": "Şu an kesin hakikat sandığın bu yargının ne kadarı kendi iç hâlinin bir yansıması?",
+      "en": {
+        "yazar": "Sadr al-Din al-Qunawi",
+        "ekol": "Sufism",
+        "eser": "Al-Nusus",
+        "metin": "People's assumptions, convictions, and mental images mirror their own inner states; true insight appears only when the heart is cleared of the tangle of multiplicity.",
+        "tefekkur": "How much of what you treat as certain truth right now is simply a reflection of your own inner state?"
+      },
+      "haller": [
+        "zan",
+        "kibir_haklilik",
+        "kendini_bilme"
+      ],
+      "esik": true,
+      "kaynak_notu": "Sadreddin Konevî, en-Nusûs (Tasavvuf Metafiziği), Ekrem Demirli çevirisi."
+    },
+    {
+      "id": "konevi-02",
+      "yazar": "Sadreddin Konevî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "en-Nusûs",
+      "metin": "Bir şeye dair bilginin gerçekleşmesi ve onu tam olarak bilmek, bilinen şey ile bir olmaya; bir olmak ise bileni bilinenden ayıran perdelerin ortadan kalkmasına bağlıdır.",
+      "tefekkur": "Anlamaya çalıştığın bu insanla ya da meseleyle aranda duran en kalın perde nedir?",
+      "en": {
+        "yazar": "Sadr al-Din al-Qunawi",
+        "ekol": "Sufism",
+        "eser": "Al-Nusus",
+        "metin": "True knowledge of a thing comes through union with what is known; and union comes only when the veils separating the knower from the known fall away.",
+        "tefekkur": "What is the thickest veil standing between you and the person or situation you are trying to understand?"
+      },
+      "haller": [
+        "iliski",
+        "zan",
+        "kendini_bilme"
+      ],
+      "esik": false,
+      "kaynak_notu": "Sadreddin Konevî, en-Nusûs, bilgi ve varlık birliği bölümü."
+    },
+    {
+      "id": "konevi-03",
+      "yazar": "Sadreddin Konevî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Miftâhu'l-Gayb",
+      "metin": "İnsanın yönelişi ve talebi; bilgisine, itikadına, mizacına ve o an içinde bulunduğu hâle göre şekillenir.",
+      "tefekkur": "Bugün ısrarla istediğin bu şey hakiki bir ihtiyaçtan mı, yoksa geçici bir hâlin etkisinden mi doğuyor?",
+      "en": {
+        "yazar": "Sadr al-Din al-Qunawi",
+        "ekol": "Sufism",
+        "eser": "Miftah al-Ghayb",
+        "metin": "A person's orientation and longing are shaped by their knowledge, convictions, temperament, and the inner state they inhabit.",
+        "tefekkur": "Does what you insist on wanting today spring from a genuine need, or from a passing inner mood?"
+      },
+      "haller": [
+        "kararsizlik",
+        "onay_arayisi",
+        "kaygi_belirsizlik"
+      ],
+      "esik": false,
+      "kaynak_notu": "Sadreddin Konevî, Miftâhu'l-Gayb, talep ve teveccüh bahsi."
+    },
+    {
+      "id": "konevi-04",
+      "yazar": "Sadreddin Konevî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "İ'câzü'l-Beyân (Fâtiha Tefsiri)",
+      "metin": "Âlem Allah'ın bir kitabıdır; mevcut olan her şey bir harf ya da sûre olarak bu kitapta yerini alır.",
+      "tefekkur": "Bugün yaşadığın bu olayı yalnızca bir engel olarak değil, okunmayı bekleyen bir satır gibi görsen ne değişirdi?",
+      "en": {
+        "yazar": "Sadr al-Din al-Qunawi",
+        "ekol": "Sufism",
+        "eser": "I'jaz al-Bayan",
+        "metin": "The universe is a living book of God; every existing thing holds its place within it as a letter or a chapter.",
+        "tefekkur": "If you read today's difficulty not merely as an obstacle, but as a line waiting to be understood, what would shift?"
+      },
+      "haller": [
+        "kayip_huzun",
+        "yalnizlik",
+        "kendini_bilme"
+      ],
+      "esik": false,
+      "kaynak_notu": "Sadreddin Konevî, İ'câzü'l-Beyân (Fâtiha Tefsiri), âlem ve kitap bahsi."
+    },
+    {
+      "id": "geylani-01",
+      "yazar": "Abdülkadir Geylânî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Fütûhu'l-Gayb, 4. Makale",
+      "metin": "İhlâs üzere ol! İhlâs, insanların görmesini hâtıra getirmeyip, Yaradan'ın dâimâ gördüğünü unutmamaktır.",
+      "tefekkur": "Kimse görmeyecek ve alkışlamayacak olsaydı bile bugün aynı adımı atar mıydın?",
+      "en": {
+        "yazar": "Abd al-Qadir al-Gilani",
+        "ekol": "Sufism",
+        "eser": "Futuh al-Ghayb, Discourse 4",
+        "metin": "Hold fast to sincerity: sincerity is letting go of whether people are watching, while remembering you are always seen by the Creator.",
+        "tefekkur": "If nobody would ever notice or applaud, would you still take this same step today?"
+      },
+      "haller": [
+        "onay_arayisi",
+        "kibir_haklilik",
+        "kendini_bilme"
+      ],
+      "esik": true,
+      "kaynak_notu": "Abdülkadir Geylânî, Fütûhu'l-Gayb, 4. Makale."
+    },
+    {
+      "id": "geylani-02",
+      "yazar": "Abdülkadir Geylânî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "el-Fethu'r-Rabbânî, 6. Meclis",
+      "metin": "Kalbin karışmadığı dilin bilgisi hiçtir. Kalbin yaya kaldığı bilgi ile bir adım bile atman kabil olmaz; yol dediğimiz kalp yolculuğudur.",
+      "tefekkur": "Dilinin iyi bildiği ama kalbinin henüz teslim olmadığı o hakikat nedir?",
+      "en": {
+        "yazar": "Abd al-Qadir al-Gilani",
+        "ekol": "Sufism",
+        "eser": "Al-Fath al-Rabbani, Discourse 6",
+        "metin": "Knowledge on the tongue without the heart's presence is nothing; you cannot take a single true step where the heart is left behind — the path is a journey of the heart.",
+        "tefekkur": "What truth does your tongue already know well, while your heart has not yet lived it?"
+      },
+      "haller": [
+        "kendini_bilme",
+        "kararsizlik",
+        "kibir_haklilik"
+      ],
+      "esik": true,
+      "kaynak_notu": "Abdülkadir Geylânî, el-Fethu'r-Rabbânî, 6. Meclis."
+    },
+    {
+      "id": "geylani-03",
+      "yazar": "Abdülkadir Geylânî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Fütûhu'l-Gayb",
+      "metin": "Tasavvuf hâldir, söz değildir; insanlara kibirli bilgiyle değil, rıfk, yumuşaklık, güler yüz ve tatlı söz ile muâmele eyle.",
+      "tefekkur": "Bu konuşmada haklılığını ispatlamak yerine nezaketle yaklaşsan ne yumuşardı?",
+      "en": {
+        "yazar": "Abd al-Qadir al-Gilani",
+        "ekol": "Sufism",
+        "eser": "Futuh al-Ghayb",
+        "metin": "Wisdom is a lived state, not mere words; meet people not with harsh displays of knowledge, but with gentleness, kindness, and a warm word.",
+        "tefekkur": "In this conversation, what might soften if you led with gentleness instead of proving yourself right?"
+      },
+      "haller": [
+        "ofke",
+        "iliski",
+        "kibir_haklilik"
+      ],
+      "esik": false,
+      "kaynak_notu": "Abdülkadir Geylânî, Fütûhu'l-Gayb, rıfk ve hâl bahsi."
+    },
+    {
+      "id": "geylani-04",
+      "yazar": "Abdülkadir Geylânî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "el-Fethu'r-Rabbânî, 5. Meclis",
+      "metin": "'Desinler'i bırak, hakikate yapış; içi düzelmeyen insan önce kendi diline sahip olsun.",
+      "tefekkur": "Başkalarının ne diyeceği kaygısını bıraksan şu an hangi sözü tutar, hangi adımı atardın?",
+      "en": {
+        "yazar": "Abd al-Qadir al-Gilani",
+        "ekol": "Sufism",
+        "eser": "Al-Fath al-Rabbani, Discourse 5",
+        "metin": "Let go of 'what will they say' and hold to truth; whoever has not yet mended their interior should first guard their tongue.",
+        "tefekkur": "If you dropped the fear of what others will say, which words would you hold back and which step would you take?"
+      },
+      "haller": [
+        "onay_arayisi",
+        "ofke",
+        "zan"
+      ],
+      "esik": false,
+      "kaynak_notu": "Abdülkadir Geylânî, el-Fethu'r-Rabbânî, 5. ve 8. Meclis."
     }
   ];
 

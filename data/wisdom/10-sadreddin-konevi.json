@@ -1,0 +1,78 @@
+[
+  {
+    "id": "konevi-01",
+    "yazar": "Sadreddin Konevî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "en-Nusûs",
+    "metin": "İnsanların zanları, itikatları ve tasavvurları kendi hâllerinden ibarettir; keşif ve basiret dedikleri şey ise çokluk kayıtlarından arındıkları anda gönüllerinin hâlidir.",
+    "tefekkur": "Şu an kesin hakikat sandığın bu yargının ne kadarı kendi iç hâlinin bir yansıması?",
+    "en": {
+      "yazar": "Sadr al-Din al-Qunawi",
+      "ekol": "Sufism",
+      "eser": "Al-Nusus",
+      "metin": "People's assumptions, convictions, and mental images mirror their own inner states; true insight appears only when the heart is cleared of the tangle of multiplicity.",
+      "tefekkur": "How much of what you treat as certain truth right now is simply a reflection of your own inner state?"
+    },
+    "haller": ["zan", "kibir_haklilik", "kendini_bilme"],
+    "esik": true,
+    "kaynak_notu": "Sadreddin Konevî, en-Nusûs (Tasavvuf Metafiziği), Ekrem Demirli çevirisi."
+  },
+  {
+    "id": "konevi-02",
+    "yazar": "Sadreddin Konevî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "en-Nusûs",
+    "metin": "Bir şeye dair bilginin gerçekleşmesi ve onu tam olarak bilmek, bilinen şey ile bir olmaya; bir olmak ise bileni bilinenden ayıran perdelerin ortadan kalkmasına bağlıdır.",
+    "tefekkur": "Anlamaya çalıştığın bu insanla ya da meseleyle aranda duran en kalın perde nedir?",
+    "en": {
+      "yazar": "Sadr al-Din al-Qunawi",
+      "ekol": "Sufism",
+      "eser": "Al-Nusus",
+      "metin": "True knowledge of a thing comes through union with what is known; and union comes only when the veils separating the knower from the known fall away.",
+      "tefekkur": "What is the thickest veil standing between you and the person or situation you are trying to understand?"
+    },
+    "haller": ["iliski", "zan", "kendini_bilme"],
+    "esik": false,
+    "kaynak_notu": "Sadreddin Konevî, en-Nusûs, bilgi ve varlık birliği bölümü."
+  },
+  {
+    "id": "konevi-03",
+    "yazar": "Sadreddin Konevî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Miftâhu'l-Gayb",
+    "metin": "İnsanın yönelişi ve talebi; bilgisine, itikadına, mizacına ve o an içinde bulunduğu hâle göre şekillenir.",
+    "tefekkur": "Bugün ısrarla istediğin bu şey hakiki bir ihtiyaçtan mı, yoksa geçici bir hâlin etkisinden mi doğuyor?",
+    "en": {
+      "yazar": "Sadr al-Din al-Qunawi",
+      "ekol": "Sufism",
+      "eser": "Miftah al-Ghayb",
+      "metin": "A person's orientation and longing are shaped by their knowledge, convictions, temperament, and the inner state they inhabit.",
+      "tefekkur": "Does what you insist on wanting today spring from a genuine need, or from a passing inner mood?"
+    },
+    "haller": ["kararsizlik", "onay_arayisi", "kaygi_belirsizlik"],
+    "esik": false,
+    "kaynak_notu": "Sadreddin Konevî, Miftâhu'l-Gayb, talep ve teveccüh bahsi."
+  },
+  {
+    "id": "konevi-04",
+    "yazar": "Sadreddin Konevî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "İ'câzü'l-Beyân (Fâtiha Tefsiri)",
+    "metin": "Âlem Allah'ın bir kitabıdır; mevcut olan her şey bir harf ya da sûre olarak bu kitapta yerini alır.",
+    "tefekkur": "Bugün yaşadığın bu olayı yalnızca bir engel olarak değil, okunmayı bekleyen bir satır gibi görsen ne değişirdi?",
+    "en": {
+      "yazar": "Sadr al-Din al-Qunawi",
+      "ekol": "Sufism",
+      "eser": "I'jaz al-Bayan",
+      "metin": "The universe is a living book of God; every existing thing holds its place within it as a letter or a chapter.",
+      "tefekkur": "If you read today's difficulty not merely as an obstacle, but as a line waiting to be understood, what would shift?"
+    },
+    "haller": ["kayip_huzun", "yalnizlik", "kendini_bilme"],
+    "esik": false,
+    "kaynak_notu": "Sadreddin Konevî, İ'câzü'l-Beyân (Fâtiha Tefsiri), âlem ve kitap bahsi."
+  }
+]

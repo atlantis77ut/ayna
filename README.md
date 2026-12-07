@@ -26,7 +26,7 @@ AYNA is built on the opposite premise:
 ## Key Features
 
 * **3-Layer Socratic Mirror (`Reflect` / `Oturum`):** Automatically recognizes the theme of your reflection and walks through three calm layers — *Assumption & Veil*, *Heart & Ego*, and *Stillness & Step*.
-* **Verified Wisdom Treasury (`54 Sources`, EN & TR):** Curated, attributed texts from Yunus Emre, Rumi (Mevlânâ), Al-Ghazali, Ibn Arabi, Hacı Bektaş, Shams, Attar, Niyazi Misri, and the Stoics (Epictetus, Marcus Aurelius, Seneca) — each paired with a reflection question.
+* **Verified Wisdom Treasury (`62 Sources`, EN & TR):** Curated, attributed texts from Yunus Emre, Rumi (Mevlânâ), Al-Ghazali, Ibn Arabi, Hacı Bektaş, Shams, Attar, Niyazi Misri, Sadr al-Din al-Qunawi, Abd al-Qadir al-Gilani, and the Stoics (Epictetus, Marcus Aurelius, Seneca) — each paired with a reflection question.
 * **Values–Action Compass (7-Day View):** Choose 1–5 core values (Honesty, Stillness, Compassion, Justice, Patience, Inner Freedom, Purpose, Humility) and quietly observe how your daily reflections align with them over the past week.
 * **Zero External Network Requests:** Runs on 7 static local files (vanilla JS, HTML, CSS). No external font CDNs, no analytics, no cookies, no trackers.
 * **Local-First Encryption & `.ayna` Backups:** Lock your journal locally with Web Crypto API (`AES-256-GCM` + `PBKDF2-SHA512`) and export/restore encrypted `.ayna` or plain JSON backups anytime.

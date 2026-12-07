@@ -675,7 +675,9 @@
     'İmam Gazâlî': { tr: 'Gazâlî', en: 'Al-Ghazali' },
     'Hacı Bektaş-ı Velî': { tr: 'Hacı Bektaş', en: 'Haci Bektash' },
     'Şems-i Tebrîzî': { tr: 'Şems', en: 'Shams' },
-    'Ferîdüddin Attâr': { tr: 'Attâr', en: 'Attar' }
+    'Ferîdüddin Attâr': { tr: 'Attâr', en: 'Attar' },
+    'Sadreddin Konevî': { tr: 'Konevî', en: 'Al-Qunawi' },
+    'Abdülkadir Geylânî': { tr: 'Geylânî', en: 'Al-Gilani' }
   };
 
   function renderCorpusFilters() {

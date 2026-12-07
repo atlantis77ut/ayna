@@ -50,7 +50,8 @@ test('corpus integrity: 49+ entries, unique IDs, tefekkur prompts, all sages pre
   const expectedSages = [
     'Yunus Emre', 'Mevlânâ', 'İmam Gazâlî', 'İbn Arabî',
     'Hacı Bektaş-ı Velî', 'Şems-i Tebrîzî', 'Ferîdüddin Attâr',
-    'Niyâzî-i Mısrî', 'Epiktetos', 'Marcus Aurelius', 'Seneca'
+    'Niyâzî-i Mısrî', 'Sadreddin Konevî', 'Abdülkadir Geylânî',
+    'Epiktetos', 'Marcus Aurelius', 'Seneca'
   ];
   for (const sage of expectedSages) {
     assert.ok(authors.has(sage), `Missing expected sage: ${sage}`);

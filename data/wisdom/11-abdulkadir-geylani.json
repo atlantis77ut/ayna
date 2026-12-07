@@ -1,0 +1,78 @@
+[
+  {
+    "id": "geylani-01",
+    "yazar": "Abdülkadir Geylânî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Fütûhu'l-Gayb, 4. Makale",
+    "metin": "İhlâs üzere ol! İhlâs, insanların görmesini hâtıra getirmeyip, Yaradan'ın dâimâ gördüğünü unutmamaktır.",
+    "tefekkur": "Kimse görmeyecek ve alkışlamayacak olsaydı bile bugün aynı adımı atar mıydın?",
+    "en": {
+      "yazar": "Abd al-Qadir al-Gilani",
+      "ekol": "Sufism",
+      "eser": "Futuh al-Ghayb, Discourse 4",
+      "metin": "Hold fast to sincerity: sincerity is letting go of whether people are watching, while remembering you are always seen by the Creator.",
+      "tefekkur": "If nobody would ever notice or applaud, would you still take this same step today?"
+    },
+    "haller": ["onay_arayisi", "kibir_haklilik", "kendini_bilme"],
+    "esik": true,
+    "kaynak_notu": "Abdülkadir Geylânî, Fütûhu'l-Gayb, 4. Makale."
+  },
+  {
+    "id": "geylani-02",
+    "yazar": "Abdülkadir Geylânî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "el-Fethu'r-Rabbânî, 6. Meclis",
+    "metin": "Kalbin karışmadığı dilin bilgisi hiçtir. Kalbin yaya kaldığı bilgi ile bir adım bile atman kabil olmaz; yol dediğimiz kalp yolculuğudur.",
+    "tefekkur": "Dilinin iyi bildiği ama kalbinin henüz teslim olmadığı o hakikat nedir?",
+    "en": {
+      "yazar": "Abd al-Qadir al-Gilani",
+      "ekol": "Sufism",
+      "eser": "Al-Fath al-Rabbani, Discourse 6",
+      "metin": "Knowledge on the tongue without the heart's presence is nothing; you cannot take a single true step where the heart is left behind — the path is a journey of the heart.",
+      "tefekkur": "What truth does your tongue already know well, while your heart has not yet lived it?"
+    },
+    "haller": ["kendini_bilme", "kararsizlik", "kibir_haklilik"],
+    "esik": true,
+    "kaynak_notu": "Abdülkadir Geylânî, el-Fethu'r-Rabbânî, 6. Meclis."
+  },
+  {
+    "id": "geylani-03",
+    "yazar": "Abdülkadir Geylânî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Fütûhu'l-Gayb",
+    "metin": "Tasavvuf hâldir, söz değildir; insanlara kibirli bilgiyle değil, rıfk, yumuşaklık, güler yüz ve tatlı söz ile muâmele eyle.",
+    "tefekkur": "Bu konuşmada haklılığını ispatlamak yerine nezaketle yaklaşsan ne yumuşardı?",
+    "en": {
+      "yazar": "Abd al-Qadir al-Gilani",
+      "ekol": "Sufism",
+      "eser": "Futuh al-Ghayb",
+      "metin": "Wisdom is a lived state, not mere words; meet people not with harsh displays of knowledge, but with gentleness, kindness, and a warm word.",
+      "tefekkur": "In this conversation, what might soften if you led with gentleness instead of proving yourself right?"
+    },
+    "haller": ["ofke", "iliski", "kibir_haklilik"],
+    "esik": false,
+    "kaynak_notu": "Abdülkadir Geylânî, Fütûhu'l-Gayb, rıfk ve hâl bahsi."
+  },
+  {
+    "id": "geylani-04",
+    "yazar": "Abdülkadir Geylânî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "el-Fethu'r-Rabbânî, 5. Meclis",
+    "metin": "'Desinler'i bırak, hakikate yapış; içi düzelmeyen insan önce kendi diline sahip olsun.",
+    "tefekkur": "Başkalarının ne diyeceği kaygısını bıraksan şu an hangi sözü tutar, hangi adımı atardın?",
+    "en": {
+      "yazar": "Abd al-Qadir al-Gilani",
+      "ekol": "Sufism",
+      "eser": "Al-Fath al-Rabbani, Discourse 5",
+      "metin": "Let go of 'what will they say' and hold to truth; whoever has not yet mended their interior should first guard their tongue.",
+      "tefekkur": "If you dropped the fear of what others will say, which words would you hold back and which step would you take?"
+    },
+    "haller": ["onay_arayisi", "ofke", "zan"],
+    "esik": false,
+    "kaynak_notu": "Abdülkadir Geylânî, el-Fethu'r-Rabbânî, 5. ve 8. Meclis."
+  }
+]
