@@ -6,6 +6,8 @@
 
 🌐 **[Canlı Uygulamayı Dene](https://atlantis77ut.github.io/ayna/)** · 🇬🇧 **[English README](./README.md)** · 🤝 **[Hikmet Katkısında Bulun](./CONTRIBUTING.md)**
 
+![AYNA — Sessiz Muhasebe ve Hikmet Aynası](./assets/social-preview.png)
+
 ---
 
 ## Neden AYNA? (Anti-Bağımlılık Manifestosu)

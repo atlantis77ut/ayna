@@ -6,6 +6,8 @@
 
 🌐 **[Try Live Demo](https://atlantis77ut.github.io/ayna/)** · 🇹🇷 **[Türkçe README](./README.tr.md)** · 🤝 **[Contribute Wisdom](./CONTRIBUTING.md)**
 
+![AYNA — Quiet Self-Inquiry & Wisdom Mirror](./assets/social-preview.png)
+
 ---
 
 ## Why AYNA? (The Anti-Engagement Manifesto)
