@@ -1150,6 +1150,121 @@
         "kayip_huzun"
       ],
       "esik": false
+    },
+    {
+      "id": "niyazi-01",
+      "yazar": "Niyâzî-i Mısrî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Dîvân",
+      "metin": "Halk içre bir âyîneyim, herkes bakar bir ân görür; her ne görür kendi yüzün, ger yahşî ger yamân görür.",
+      "tefekkur": "Başkasında seni en çok rahatsız eden şey, kendi aynanda hangi yüzünü yansıtıyor olabilir?",
+      "en": {
+        "yazar": "Niyazi Misri",
+        "ekol": "Sufism",
+        "eser": "Divan",
+        "metin": "Among people I am a mirror; each looks for a moment and sees only their own face — whether fair or troubled.",
+        "tefekkur": "What troubles you most in another person — what reflection of your own face might it be showing you?"
+      },
+      "haller": [
+        "zan",
+        "ofke",
+        "kendini_bilme"
+      ],
+      "esik": true,
+      "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Halk içre bir âyîneyim' gazeli, 1. beyit."
+    },
+    {
+      "id": "niyazi-02",
+      "yazar": "Niyâzî-i Mısrî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Dîvân",
+      "metin": "Dermân arardım derdime, derdim bana dermân imiş; bürhân sorardım aslıma, aslım bana bürhân imiş.",
+      "tefekkur": "Kaçmaya çalıştığın bu sızı sana neyi göstermek ve olgunlaştırmak için gelmiş olabilir?",
+      "en": {
+        "yazar": "Niyazi Misri",
+        "ekol": "Sufism",
+        "eser": "Divan",
+        "metin": "I searched for a remedy to my wound, only to find the wound itself was my remedy; I asked for proof of my origin, and my own being was the proof.",
+        "tefekkur": "What might this ache you are trying to escape be trying to reveal or ripen within you?"
+      },
+      "haller": [
+        "kayip_huzun",
+        "kaygi_belirsizlik",
+        "kendini_bilme"
+      ],
+      "esik": true,
+      "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Dermân arardım derdime' gazeli, 1. beyit."
+    },
+    {
+      "id": "niyazi-03",
+      "yazar": "Niyâzî-i Mısrî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Dîvân",
+      "metin": "Sağ u solum gözler idim, dost yüzünü görsem deyü; ben taşrada arar idim, ol cân içinde cân imiş.",
+      "tefekkur": "Dışarıda, başka insanlarda ya da şartlarda aradığın huzurun ne kadarı kendi içinden başlıyor?",
+      "en": {
+        "yazar": "Niyazi Misri",
+        "ekol": "Sufism",
+        "eser": "Divan",
+        "metin": "I kept scanning left and right hoping to glimpse the Beloved's face; I searched outside, while what I sought was the very life within my life.",
+        "tefekkur": "How much of the peace you are searching for in others or in circumstances actually begins within?"
+      },
+      "haller": [
+        "yalnizlik",
+        "onay_arayisi",
+        "kararsizlik"
+      ],
+      "esik": false,
+      "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Dermân arardım derdime' gazeli, 2. beyit."
+    },
+    {
+      "id": "niyazi-04",
+      "yazar": "Niyâzî-i Mısrî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Dîvân",
+      "metin": "Ben sanırdım âlem içre bana hiç yâr kalmadı; ben beni terk eyledim, bildim ki ağyâr kalmadı.",
+      "tefekkur": "Yalnızlık ya da kırgınlık hissettiğin bu anda, benliğin hangi kabuğunu bırakmak seni hafifletir?",
+      "en": {
+        "yazar": "Niyazi Misri",
+        "ekol": "Sufism",
+        "eser": "Divan",
+        "metin": "I used to think no true companion remained for me in the world; when I let go of my own ego, I saw no stranger remained.",
+        "tefekkur": "In this moment of distance or isolation, what layer of ego could you lay down to feel lighter?"
+      },
+      "haller": [
+        "yalnizlik",
+        "kibir_haklilik",
+        "iliski"
+      ],
+      "esik": false,
+      "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Ben sanırdım âlem içre' gazeli, 1. beyit."
+    },
+    {
+      "id": "niyazi-05",
+      "yazar": "Niyâzî-i Mısrî",
+      "ekol": "Tasavvuf",
+      "aile": "irfan",
+      "eser": "Dîvân",
+      "metin": "Medh ile zemmi âlemin kıymette bir hardal değil.",
+      "tefekkur": "İnsanların övgüsüyle de yergisiyle de sarsılmayan kendi iç ölçün nedir?",
+      "en": {
+        "yazar": "Niyazi Misri",
+        "ekol": "Sufism",
+        "eser": "Divan",
+        "metin": "The praise and blame of the world together do not weigh a single mustard seed.",
+        "tefekkur": "What inner measure of yours remains steady through both applause and criticism?"
+      },
+      "haller": [
+        "onay_arayisi",
+        "kibir_haklilik",
+        "zan"
+      ],
+      "esik": false,
+      "kaynak_notu": "Niyâzî-i Mısrî Dîvânı, 'Halk içre bir âyîneyim' gazeli, 4. beyit."
     }
   ];
 

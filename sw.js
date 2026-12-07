@@ -1,5 +1,5 @@
 // Ayna — Çevrimdışı PWA Service Worker (Yalnızca yerel statik dosyaları önbellekler)
-const CACHE_NAME = 'ayna-pwa-v6';
+const CACHE_NAME = 'ayna-pwa-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',

@@ -26,7 +26,7 @@ AYNA bunun tam tersi bir ilkeyle tasarlandı:
 ## Öne Çıkan Özellikler
 
 * **3 Katmanlı Sokratik Oturum (`Oturum`):** Yazdığın cümlenin temasını algılar ve 3 adımda derinleştirir: *Zan ve Perde*, *Gönül ve Nefs*, *Sükûnet ve Adım*.
-* **Doğrulanmış Hikmet Hazinesi (49 Kaynak, TR & EN):** Yunus Emre, Mevlânâ, Gazâlî, İbn Arabî, Hacı Bektaş, Şems, Attâr ve Stoa (Epiktetos, Marcus Aurelius, Seneca) metinleri — her biri kendi tefekkür sorusuyla.
+* **Doğrulanmış Hikmet Hazinesi (54 Kaynak, TR & EN):** Yunus Emre, Mevlânâ, Gazâlî, İbn Arabî, Hacı Bektaş, Şems, Attâr, Niyâzî-i Mısrî ve Stoa (Epiktetos, Marcus Aurelius, Seneca) metinleri — her biri kendi tefekkür sorusuyla.
 * **Değer–Eylem Pusulası (Son 7 Gün):** Seçtiğin 1–5 temel değerin haftalık muhasebelerinle ne kadar örtüştüğünü sessizce gösterir.
 * **Sıfır Harici Ağ İsteği:** Harici font CDN’i, analitik veya çerez içermez; yalnızca 7 yerel statik dosya ile çevrimdışı çalışır.
 * **Şifreli Defter Kilidi & `.ayna` Yedekleme:** Web Crypto API (`AES-256-GCM` + `PBKDF2-SHA512`) ile yerel kilitleme ve şifreli `.ayna` yedek alma/geri yükleme.
