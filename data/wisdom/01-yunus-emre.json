@@ -1,0 +1,134 @@
+[
+  {
+    "id": "yunus-01",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "İlim ilim bilmektir, ilim kendin bilmektir. Sen kendini bilmezsin, ya nice okumaktır.",
+    "tefekkur": "Bugün dışarıda aradığın cevabın hangi parçası aslında kendi içinde sessizce bekliyor?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "Knowledge is to know truly; knowledge is to know yourself. If you do not know yourself, what is the use of all your reading?",
+      "tefekkur": "What part of the answer you are searching for outside is already waiting quietly within you?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "kibir_haklilik",
+      "kararsizlik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "yunus-02",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "Bir kez gönül yıktın ise, bu kıldığın namaz değil.",
+    "tefekkur": "Haklı çıkmak uğruna bugün kırılmaya yüz tutan bir gönül var mı?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "If you have broken even a single heart, the prayer you offer is not true prayer.",
+      "tefekkur": "Is a heart close to being bruised today merely for the sake of winning an argument?"
+    },
+    "haller": [
+      "ofke",
+      "kibir_haklilik",
+      "iliski"
+    ],
+    "esik": false
+  },
+  {
+    "id": "yunus-03",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "Ben gelmedim da'vî için, benim işim sevi için. Dostun evi gönüllerdir, gönüller yapmaya geldim.",
+    "tefekkur": "Bu meselede davacı mı olmak istiyorsun, yoksa onarıcı mı?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "I did not come here for contention; my work is love. The Beloved's home is the human heart — I came to mend hearts.",
+      "tefekkur": "In this moment, do you want to act as a prosecutor or as a healer?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "yalnizlik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "yunus-04",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "Yaratılanı hoş gör, Yaratandan ötürü.",
+    "tefekkur": "Karşındakinin kusurunun ötesinde, onun da senin gibi kırılgan bir insan olduğunu görebiliyor musun?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "Look kindly upon what is created, for the sake of the Creator.",
+      "tefekkur": "Beyond their flaw, can you see that the other person is as fragile and human as you?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "zan"
+    ],
+    "esik": false
+  },
+  {
+    "id": "yunus-05",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "Dervişlik olsaydı tâc ile hırka, biz dahi alırdık otuza kırka.",
+    "tefekkur": "Dışarıdan nasıl göründüğünle içeride gerçekte kim olduğun arasındaki mesafe ne kadar?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "If being a dervish were merely a robe and crown, anyone could buy them in the market.",
+      "tefekkur": "How wide is the distance between how you appear outside and who you truly are within?"
+    },
+    "haller": [
+      "onay_arayisi",
+      "kibir_haklilik",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "yunus-06",
+    "yazar": "Yunus Emre",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Dîvân",
+    "metin": "Söz ola kese savaşı, söz ola bitire başı; söz ola ağulu aşı bal ile yağ ede bir söz.",
+    "tefekkur": "Söylemek üzere olduğun söz bir düğümü çözecek mi, yoksa yeni bir yara mı açacak?",
+    "en": {
+      "yazar": "Yunus Emre",
+      "ekol": "Sufism",
+      "eser": "Divan",
+      "metin": "A word can end a war, a word can cost a head; a single word can turn bitter poison into honey and butter.",
+      "tefekkur": "Will the word you are about to speak untie a knot, or open a new wound?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "kararsizlik"
+    ],
+    "esik": false
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sems-01",
+    "yazar": "Şems-i Tebrîzî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "Söz, söyleyenden çok dinleyenin kabına göre şekil alır; hakikat, kulağı açık olmayana gürültü gibi gelir.",
+    "tefekkur": "Şu an gerçekten anlamak için mi dinliyorsun, yoksa cevap yetiştirmek için mi?",
+    "en": {
+      "yazar": "Shams of Tabriz",
+      "ekol": "Sufism",
+      "eser": "Makalat (Discourses)",
+      "metin": "Words take shape less from the speaker than from the listener's vessel; truth sounds like noise to a closed ear.",
+      "tefekkur": "Are you listening right now to understand, or merely waiting to reply?"
+    },
+    "haller": [
+      "iliski",
+      "zan",
+      "kibir_haklilik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "sems-02",
+    "yazar": "Şems-i Tebrîzî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "İnsanın içi dışına uymuyorsa, en güzel söz bile kalbe ağır bir yük olur.",
+    "tefekkur": "Dışarıya gösterdiğin yüz ile içinde yaşadığın hâl arasında neyi gizliyorsun?",
+    "en": {
+      "yazar": "Shams of Tabriz",
+      "ekol": "Sufism",
+      "eser": "Makalat (Discourses)",
+      "metin": "When your outer appearance contradicts your inner state, even the finest words become a heavy weight on the heart.",
+      "tefekkur": "What are you hiding between the face you show the world and what you actually feel inside?"
+    },
+    "haller": [
+      "onay_arayisi",
+      "kendini_bilme",
+      "yalnizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "sems-03",
+    "yazar": "Şems-i Tebrîzî",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "Kendi kusurunu görenin gözü, başkasının ayıbını saymaya vakit bulamaz.",
+    "tefekkur": "Başkasında eleştirdiğin bu tutumun küçük bir izi sende de var mı?",
+    "en": {
+      "yazar": "Shams of Tabriz",
+      "ekol": "Sufism",
+      "eser": "Makalat (Discourses)",
+      "metin": "The eye that truly sees its own flaws has no spare time to tally the faults of others.",
+      "tefekkur": "Is there a quiet trace inside you of the very habit you are criticizing in someone else?"
+    },
+    "haller": [
+      "ofke",
+      "kibir_haklilik",
+      "iliski"
+    ],
+    "esik": false
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "attar-01",
+    "yazar": "Ferîdüddin Attâr",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mantıku't-Tayr",
+    "metin": "Yedi vadiyi aşıp Simurg'u aramaya giden otuz kuş, menzile vardıklarında aynada kendilerini gördüler.",
+    "tefekkur": "Uzakta ve gelecekte sandığın huzur, aslında kendi varlığında ne zamandır seni bekliyor?",
+    "en": {
+      "yazar": "Farid ud-Din Attar",
+      "ekol": "Sufism",
+      "eser": "The Conference of the Birds",
+      "metin": "After crossing seven valleys in search of the Simurgh, the thirty birds arrived at last and saw themselves in the mirror.",
+      "tefekkur": "How long has the peace you imagine in the distant future been waiting inside your own presence?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "yalnizlik",
+      "kararsizlik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "attar-02",
+    "yazar": "Ferîdüddin Attâr",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mantıku't-Tayr",
+    "metin": "Yola çıkmayan, yalnızca mazeretlerin gölgesinde oturur; her bahane, korkunun süslü bir adıdır.",
+    "tefekkur": "Ertelediğin bu kararda öne sürdüğün gerekçe gerçek bir engel mi, yoksa korkunun kılığı mı?",
+    "en": {
+      "yazar": "Farid ud-Din Attar",
+      "ekol": "Sufism",
+      "eser": "The Conference of the Birds",
+      "metin": "Those who never set out sit only in the shade of excuses; every excuse is fear dressed in fine words.",
+      "tefekkur": "In the decision you keep delaying, is your reason a real barrier or fear in disguise?"
+    },
+    "haller": [
+      "kararsizlik",
+      "kaygi_belirsizlik",
+      "onay_arayisi"
+    ],
+    "esik": false
+  },
+  {
+    "id": "attar-03",
+    "yazar": "Ferîdüddin Attâr",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Tezkiretü'l-Evliyâ",
+    "metin": "Gönül, dünyayı içine doldurdukça daralır; fazlalıkları bıraktıkça genişler.",
+    "tefekkur": "Bugün elinde sıkıca tuttuğun hangi fazlalığı bıraksan nefesin açılır?",
+    "en": {
+      "yazar": "Farid ud-Din Attar",
+      "ekol": "Sufism",
+      "eser": "Memorial of the Friends",
+      "metin": "The heart narrows as it hoards the world, and widens as it lets go of excess.",
+      "tefekkur": "What unnecessary burden are you gripping tightly that, once released, would let you breathe again?"
+    },
+    "haller": [
+      "kayip_huzun",
+      "kaygi_belirsizlik",
+      "onay_arayisi"
+    ],
+    "esik": false
+  }
+]

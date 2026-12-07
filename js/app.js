@@ -307,8 +307,15 @@
   }
 
   async function startSession() {
+    if (state.busy || isVaultLocked) return;
     const text = $('initialInput').value.trim();
-    if (!text || state.busy || isVaultLocked) return;
+    if (!text) {
+      $('initialError').textContent = t().emptyInitialErr;
+      $('initialError').classList.remove('hidden');
+      $('initialInput').focus();
+      return;
+    }
+    $('initialError').classList.add('hidden');
 
     if (checkCrisisSignal(text)) {
       showStage('crisis');
@@ -380,6 +387,9 @@
         $('stepCounter').textContent = str.stepLabel(state.stepIndex + 1);
         renderThread('dialogueThread');
         $('answerInput').value = '';
+        if ($('answerCard') && typeof $('answerCard').scrollIntoView === 'function') {
+          $('answerCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
         $('answerInput').focus();
       } else {
         await openClarityStage();
@@ -439,37 +449,36 @@
     grid.innerHTML = state.echoes
       .map((rawQ) => {
         const q = localizeQuote(rawQ, currentLang);
-        const selected = q.id === state.selectedEchoId ? 'selected' : '';
+        const isSelected = q.id === state.selectedEchoId;
+        const selected = isSelected ? 'selected' : '';
         const starred = isStarred(q.id);
         return `
-          <div class="echo-card ${selected}" data-echo-id="${escapeHtml(q.id)}" role="button" tabindex="0">
-            <div>
+          <article class="echo-card ${selected}" data-echo-id="${escapeHtml(q.id)}">
+            <button type="button" class="echo-select-btn" data-echo-select="${escapeHtml(q.id)}" aria-pressed="${isSelected ? 'true' : 'false'}">
               <div class="echo-tradition">${escapeHtml(q.ekol)}</div>
               <p class="echo-quote">“${escapeHtml(q.metin)}”</p>
               ${q.tefekkur ? `<p class="tefekkur-note">${escapeHtml(q.tefekkur)}</p>` : ''}
-            </div>
+            </button>
             <div class="echo-footer">
               <p class="echo-meta">— ${escapeHtml(q.yazar)}, <em>${escapeHtml(q.eser)}</em></p>
-              <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-star-id="${escapeHtml(q.id)}">
+              <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-star-id="${escapeHtml(q.id)}" aria-pressed="${starred ? 'true' : 'false'}">
                 ${starred ? str.starredBtn : str.starBtn}
               </button>
             </div>
-          </div>
+          </article>
         `;
       })
       .join('');
 
-    grid.querySelectorAll('.echo-card').forEach((card) => {
-      card.addEventListener('click', (ev) => {
-        if (ev.target.closest('.star-btn')) return;
-        state.selectedEchoId = card.getAttribute('data-echo-id');
+    grid.querySelectorAll('[data-echo-select]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedEchoId = btn.getAttribute('data-echo-select');
         renderDualEchoes();
       });
     });
 
     grid.querySelectorAll('.star-btn').forEach((btn) => {
-      btn.addEventListener('click', async (ev) => {
-        ev.stopPropagation();
+      btn.addEventListener('click', async () => {
         await toggleStar(btn.getAttribute('data-star-id'));
         renderDualEchoes();
       });
@@ -479,9 +488,12 @@
   async function saveClarityAndFinish() {
     const clarity = $('clarityInput').value.trim();
     if (!clarity) {
+      $('clarityError').textContent = t().emptyClarityErr;
+      $('clarityError').classList.remove('hidden');
       $('clarityInput').focus();
       return;
     }
+    $('clarityError').classList.add('hidden');
 
     const rawEcho = state.echoes.find((q) => q.id === state.selectedEchoId) || state.echoes[0];
     const locEcho = localizeQuote(rawEcho, currentLang);
@@ -490,6 +502,11 @@
       createdAt: new Date().toISOString(),
       hal: state.hal,
       initialThought: state.initialThought,
+      turns: state.turns.map((turn) => ({
+        role: turn.role,
+        content: turn.content,
+        layerTitle: turn.layerTitle || ''
+      })),
       clarity,
       values: [...state.selectedEntryValues],
       rating: state.clarityRating || 'belirtilmedi',
@@ -510,10 +527,17 @@
 
   function resetToThreshold() {
     $('initialInput').value = '';
+    $('initialError').classList.add('hidden');
     $('answerInput').value = '';
     $('clarityInput').value = '';
+    $('clarityError').classList.add('hidden');
     $('nextStepBtn').textContent = t().continueBtn;
     showStage('threshold');
+  }
+
+  function hasSessionToday() {
+    const today = new Date().toISOString().slice(0, 10);
+    return vault.entries.some((e) => typeof e.createdAt === 'string' && e.createdAt.slice(0, 10) === today);
   }
 
   // --- Değer-Eylem Pusulası & Defter ---
@@ -591,6 +615,29 @@
           echoHtml = `<p class="entry-echo">“${escapeHtml(loc.metin)}” — ${escapeHtml(loc.yazar)} (${escapeHtml(loc.eser)})</p>`;
         }
 
+        let dialogueHtml = '';
+        if (Array.isArray(e.turns) && e.turns.length > 0) {
+          const items = e.turns
+            .map((turn) => {
+              if (turn.role === 'user') {
+                return `<div class="turn-user">${escapeHtml(turn.content)}</div>`;
+              }
+              return `
+                <div class="turn-mirror">
+                  ${turn.layerTitle ? `<span class="layer-tag">${escapeHtml(turn.layerTitle)}</span>` : ''}
+                  <p>${escapeHtml(turn.content)}</p>
+                </div>
+              `;
+            })
+            .join('');
+          dialogueHtml = `
+            <details class="entry-dialogue">
+              <summary>${escapeHtml(str.viewDialogueSummary)}</summary>
+              <div class="thread entry-dialogue-thread">${items}</div>
+            </details>
+          `;
+        }
+
         return `
           <article class="entry-card">
             <div class="entry-head">
@@ -600,6 +647,7 @@
             <p class="entry-clarity">“${escapeHtml(e.clarity)}”</p>
             ${valTags}
             ${echoHtml}
+            ${dialogueHtml}
           </article>
         `;
       })
@@ -607,20 +655,38 @@
   }
 
   // --- Hikmet Hazinesi ---
+  const SHORT_AUTHOR_LABELS = {
+    'İmam Gazâlî': { tr: 'Gazâlî', en: 'Al-Ghazali' },
+    'Hacı Bektaş-ı Velî': { tr: 'Hacı Bektaş', en: 'Haci Bektash' },
+    'Şems-i Tebrîzî': { tr: 'Şems', en: 'Shams' },
+    'Ferîdüddin Attâr': { tr: 'Attâr', en: 'Attar' }
+  };
+
   function renderCorpusFilters() {
     const str = t();
     const filters = [
       { key: 'all', label: str.filterAll },
-      { key: 'starred', label: str.filterStarred },
-      { key: 'Yunus Emre', label: 'Yunus Emre' },
-      { key: 'Mevlânâ', label: currentLang === 'en' ? 'Rumi' : 'Mevlânâ' },
-      { key: 'İmam Gazâlî', label: currentLang === 'en' ? 'Al-Ghazali' : 'Gazâlî' },
-      { key: 'İbn Arabî', label: currentLang === 'en' ? 'Ibn Arabi' : 'İbn Arabî' },
-      { key: 'Hacı Bektaş-ı Velî', label: currentLang === 'en' ? 'Haci Bektash' : 'Hacı Bektaş' },
-      { key: 'Şems-i Tebrîzî', label: currentLang === 'en' ? 'Shams' : 'Şems' },
-      { key: 'Ferîdüddin Attâr', label: currentLang === 'en' ? 'Attar' : 'Attâr' },
-      { key: 'Stoa', label: str.filterStoa }
+      { key: 'starred', label: str.filterStarred }
     ];
+
+    const seenAuthors = new Set();
+    let hasStoa = false;
+    for (const q of HIKMET_CORPUS) {
+      if (q.aile === 'stoa') {
+        hasStoa = true;
+        continue;
+      }
+      if (seenAuthors.has(q.yazar)) continue;
+      seenAuthors.add(q.yazar);
+      const short = SHORT_AUTHOR_LABELS[q.yazar];
+      const label = short
+        ? (currentLang === 'en' ? short.en : short.tr)
+        : (currentLang === 'en' && q.en ? q.en.yazar : q.yazar);
+      filters.push({ key: q.yazar, label });
+    }
+    if (hasStoa) {
+      filters.push({ key: 'Stoa', label: str.filterStoa });
+    }
 
     const wrap = $('corpusFilters');
     wrap.innerHTML = filters
@@ -757,13 +823,18 @@
       if (e.key === 'Enter') unlockVault();
     });
 
+    $('initialInput').addEventListener('input', () => $('initialError').classList.add('hidden'));
+    $('clarityInput').addEventListener('input', () => $('clarityError').classList.add('hidden'));
     $('startBtn').addEventListener('click', startSession);
     $('nextStepBtn').addEventListener('click', advanceStep);
     $('resetSessionBtn').addEventListener('click', resetToThreshold);
     $('crisisBackBtn').addEventListener('click', resetToThreshold);
     $('cancelClarityBtn').addEventListener('click', resetToThreshold);
     $('saveClarityBtn').addEventListener('click', saveClarityAndFinish);
-    $('newSessionBtn').addEventListener('click', resetToThreshold);
+    $('newSessionBtn').addEventListener('click', () => {
+      if (hasSessionToday() && !confirm(t().confirmAnotherSession)) return;
+      resetToThreshold();
+    });
     $('openJournalAfterBtn').addEventListener('click', () => {
       resetToThreshold();
       switchView('journal');

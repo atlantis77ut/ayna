@@ -1,0 +1,62 @@
+{
+  "ofke": {
+    "label": "Öfke ve Kırgınlık",
+    "short": "öfke ve kırgınlık",
+    "label_en": "Anger & Resentment",
+    "short_en": "anger and resentment"
+  },
+  "onay_arayisi": {
+    "label": "Takdir ve Onay Arayışı",
+    "short": "onay ve görünür olma arayışı",
+    "label_en": "Approval & Recognition",
+    "short_en": "seeking approval and recognition"
+  },
+  "kaygi_belirsizlik": {
+    "label": "Kaygı ve Belirsizlik",
+    "short": "kaygı ve belirsizlik",
+    "label_en": "Anxiety & Uncertainty",
+    "short_en": "anxiety and uncertainty"
+  },
+  "kayip_huzun": {
+    "label": "Kayıp ve Hüzün",
+    "short": "kayıp ve hüzün",
+    "label_en": "Loss & Grief",
+    "short_en": "loss and sorrow"
+  },
+  "kibir_haklilik": {
+    "label": "Haklılık ve Benlik",
+    "short": "haklılık ve benlik gerilimi",
+    "label_en": "Ego & Being Right",
+    "short_en": "ego and the need to be right"
+  },
+  "kararsizlik": {
+    "label": "Kararsızlık ve Yön Arayışı",
+    "short": "kararsızlık ve yön arayışı",
+    "label_en": "Indecision & Direction",
+    "short_en": "indecision and seeking direction"
+  },
+  "iliski": {
+    "label": "İlişki ve Gönül Bağı",
+    "short": "insan ilişkileri ve gönül bağı",
+    "label_en": "Relationships & Bond",
+    "short_en": "relationships and human connection"
+  },
+  "yalnizlik": {
+    "label": "Yalnızlık ve Anlaşılmama",
+    "short": "yalnızlık ve anlaşılmama",
+    "label_en": "Solitude & Feeling Unheard",
+    "short_en": "loneliness and feeling unheard"
+  },
+  "zan": {
+    "label": "Zan ve Bakış Açısı",
+    "short": "zan ve algı perdesi",
+    "label_en": "Assumption & Perception",
+    "short_en": "assumptions and perception"
+  },
+  "kendini_bilme": {
+    "label": "Kendini Bilme ve Muhasebe",
+    "short": "kendini bilme ve muhasebe",
+    "label_en": "Self-Knowledge & Inquiry",
+    "short_en": "self-knowledge and quiet inquiry"
+  }
+}

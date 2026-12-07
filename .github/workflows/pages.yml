@@ -3,6 +3,8 @@ name: Test ve GitHub Pages Yayını
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +28,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sözdizimi ve birim testlerini çalıştır
+      - name: Sözdizimi, hikmet şeması ve birim testlerini çalıştır
         run: |
           node --check js/i18n.js
           node --check js/corpus.js
@@ -34,23 +36,29 @@ jobs:
           node --check js/engine.js
           node --check js/app.js
           node --check sw.js
+          node --check scripts/build-corpus.mjs
+          node scripts/build-corpus.mjs --check
           node --test test/ayna.test.mjs
 
       - name: Temiz statik yayın klasörünü hazırla
+        if: github.event_name != 'pull_request'
         run: |
           mkdir -p _site/js
           cp index.html styles.css manifest.json icon.svg sw.js .nojekyll _site/
           cp js/i18n.js js/corpus.js js/crypto.js js/engine.js js/app.js _site/js/
 
       - name: GitHub Pages yapılandır
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Yayın paketini yükle
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "_site"
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: test-and-build
     runs-on: ubuntu-latest
     environment:

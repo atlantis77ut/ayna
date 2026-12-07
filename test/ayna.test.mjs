@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { loadWisdomDirectory, validateWisdomEntries, renderCorpusModule } from '../scripts/build-corpus.mjs';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -240,4 +241,44 @@ test('bilingual TR/EN parity: all UI keys, all 49 corpus EN translations, and En
     'en'
   );
   assert.ok(summaryEn.includes('seeking approval'));
+});
+
+test('open wisdom corpus: JSON files match js/corpus.js and schema validator rejects invalid PR entries', () => {
+  const { haller, entries, files } = loadWisdomDirectory(path.join(ROOT, 'data', 'wisdom'));
+  assert.ok(files.length >= 8, `Expected at least 8 wisdom JSON files, got ${files.length}`);
+  assert.deepEqual(haller, HALLER);
+  assert.deepEqual(entries, HIKMET_CORPUS);
+
+  const expectedJs = renderCorpusModule(haller, entries);
+  const actualJs = fs.readFileSync(path.join(ROOT, 'js', 'corpus.js'), 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(actualJs, expectedJs, 'js/corpus.js must stay in sync with data/wisdom/*.json');
+
+  const validSample = {
+    id: 'sadi-01',
+    yazar: 'Sadi-i Şîrâzî',
+    ekol: 'Hikmet',
+    aile: 'irfan',
+    eser: 'Gülistân',
+    metin: 'İnsanlar bir bedenin uzuvları gibidir; bir uzuv ağrısa diğerleri huzur bulmaz.',
+    tefekkur: 'Bugün başkasının derdine kendi derdin gibi kulak verebildin mi?',
+    en: {
+      yazar: 'Saadi Shirazi',
+      ekol: 'Classical Wisdom',
+      eser: 'Gulistan',
+      metin: 'Human beings are members of a whole; when one limb aches, the others cannot remain at peace.',
+      tefekkur: 'Did you listen to another person\'s burden today as if it were your own?'
+    },
+    haller: ['iliski', 'kendini_bilme'],
+    esik: false,
+    kaynak_notu: 'Gülistân, 1. Bâb, 10. Hikâye',
+    katki: '@ornek'
+  };
+
+  assert.doesNotThrow(() => validateWisdomEntries([validSample], haller, 'sample'));
+  assert.throws(() => validateWisdomEntries([{ ...validSample, id: 'Bad ID' }], haller), /id/);
+  assert.throws(() => validateWisdomEntries([validSample, validSample], haller), /Tekrarlanan id/);
+  assert.throws(() => validateWisdomEntries([{ ...validSample, tefekkur: 'Soru işaretsiz cümle.' }], haller), /tefekkur/);
+  assert.throws(() => validateWisdomEntries([{ ...validSample, aile: 'diger' }], haller), /aile/);
+  assert.throws(() => validateWisdomEntries([{ ...validSample, haller: ['bilinmeyen_hal'] }], haller), /Bilinmeyen hâl/);
+  assert.throws(() => validateWisdomEntries([{ ...validSample, extraField: true }], haller), /Desteklenmeyen alan/);
 });

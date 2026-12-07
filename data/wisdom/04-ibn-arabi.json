@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ibnarabi-01",
+    "yazar": "İbn Arabî",
+    "ekol": "İrfan",
+    "aile": "irfan",
+    "eser": "Füsûsu'l-Hikem",
+    "metin": "Suyun rengi, içine girdiği kabın rengidir.",
+    "tefekkur": "Olayı olduğu gibi mi görüyorsun, yoksa kendi kabının rengine boyayarak mı?",
+    "en": {
+      "yazar": "Ibn Arabi",
+      "ekol": "Contemplative Wisdom",
+      "eser": "The Bezels of Wisdom",
+      "metin": "The color of water is the color of the vessel that holds it.",
+      "tefekkur": "Are you seeing the event as it is, or dyed by the color of your own vessel?"
+    },
+    "haller": [
+      "zan",
+      "iliski",
+      "kibir_haklilik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "ibnarabi-02",
+    "yazar": "İbn Arabî",
+    "ekol": "İrfan",
+    "aile": "irfan",
+    "eser": "Füsûsu'l-Hikem",
+    "metin": "İnsan, kendi zihninin çizdiği dar kalıba hapsolduğunda, hakikatin geriye kalan yüzünü inkâr etmeye başlar.",
+    "tefekkur": "Kesin doğru sandığın yargının dışında, henüz görmediğin başka bir yüz olabilir mi?",
+    "en": {
+      "yazar": "Ibn Arabi",
+      "ekol": "Contemplative Wisdom",
+      "eser": "The Bezels of Wisdom",
+      "metin": "When a person is confined to a single rigid knot of belief, they begin denying every other face of reality.",
+      "tefekkur": "Outside the judgment you are certain of, what other face of this situation remains unseen?"
+    },
+    "haller": [
+      "zan",
+      "kibir_haklilik",
+      "kararsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "ibnarabi-03",
+    "yazar": "İbn Arabî",
+    "ekol": "İrfan",
+    "aile": "irfan",
+    "eser": "el-Fütûhâtü'l-Mekkiyye",
+    "metin": "Kalp, sürekli hâlden hâle dönen bir aynadır; ona düşen her sarsıntı, dar bir kalıbı genişletmek için gelir.",
+    "tefekkur": "Yaşadığın bu darlık seni küçültmeye mi, yoksa kalbini genişletmeye mi geldi?",
+    "en": {
+      "yazar": "Ibn Arabi",
+      "ekol": "Contemplative Wisdom",
+      "eser": "The Meccan Revelations",
+      "metin": "The heart is a mirror in constant turning; every tremor that enters it arrives to widen a narrow mold.",
+      "tefekkur": "Did this constriction come to shrink you, or to stretch your heart wider?"
+    },
+    "haller": [
+      "kayip_huzun",
+      "kaygi_belirsizlik",
+      "yalnizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "ibnarabi-04",
+    "yazar": "İbn Arabî",
+    "ekol": "İrfan",
+    "aile": "irfan",
+    "eser": "el-Fütûhâtü'l-Mekkiyye",
+    "metin": "Kendini bilmek, kendi sınırını ve aczini dürüstçe görmekten başlar.",
+    "tefekkur": "Bugün gücünün yetmediğini kabul edip bırakman gereken yük hangisi?",
+    "en": {
+      "yazar": "Ibn Arabi",
+      "ekol": "Contemplative Wisdom",
+      "eser": "The Meccan Revelations",
+      "metin": "Self-knowledge begins with honestly recognizing your own limits and vulnerability.",
+      "tefekkur": "What weight beyond your strength can you honestly acknowledge and set down today?"
+    },
+    "haller": [
+      "kaygi_belirsizlik",
+      "kibir_haklilik",
+      "kendini_bilme"
+    ],
+    "esik": false
+  }
+]

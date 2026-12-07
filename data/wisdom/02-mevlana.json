@@ -1,0 +1,134 @@
+[
+  {
+    "id": "mevlana-01",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mesnevî, Cilt 2",
+    "metin": "Ey kardeş, sen yalnızca düşünceden ibaretsin; geri kalanın et ve kemiktir. Gül düşünürsen gülistan olursun, diken düşünürsen dikenlik.",
+    "tefekkur": "Zihninde bugün en çok hangi düşünceyi besliyorsun: şifayı mı, kırgınlığı mı?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Masnavi, Book II",
+      "metin": "O brother, you are your thought alone; the rest is bone and fiber. If your thought is a rose, you are a rose garden; if a thorn, you are fuel for the fire.",
+      "tefekkur": "Which thought are you feeding most today — healing or grievance?"
+    },
+    "haller": [
+      "zan",
+      "kaygi_belirsizlik",
+      "ofke"
+    ],
+    "esik": true
+  },
+  {
+    "id": "mevlana-02",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Fîhi Mâ Fîh",
+    "metin": "İnsan büyük bir şeydir ve içinde her şey yazılıdır; fakat karanlıklar ve perdeler bırakmaz ki içindeki o ilmi okusun.",
+    "tefekkur": "Şu an kendi berraklığını örten en kalın perde hangisi: acele mi, korku mu, önyargı mı?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Fihi Ma Fih (Discourses)",
+      "metin": "A human being is a vast text in which everything is written, yet veils and shadows keep us from reading what is already inside.",
+      "tefekkur": "Which veil is thickest over your clarity right now — haste, fear, or assumption?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "kararsizlik",
+      "zan"
+    ],
+    "esik": true
+  },
+  {
+    "id": "mevlana-03",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Fîhi Mâ Fîh",
+    "metin": "Senin aradığın şey de seni aramaktadır.",
+    "tefekkur": "Eksiklik hissettiğin şeyin peşinden koştururken, aslında sana doğru yaklaşanı fark ediyor musun?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Fihi Ma Fih (Discourses)",
+      "metin": "What you seek is also seeking you.",
+      "tefekkur": "While chasing what feels missing, are you noticing what is already moving toward you?"
+    },
+    "haller": [
+      "yalnizlik",
+      "kayip_huzun",
+      "kararsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "mevlana-04",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mesnevî, Cilt 1",
+    "metin": "Aynanın saf ve parlak olması için önce yüzündeki pasın silinmesi gerekir.",
+    "tefekkur": "Kalbinin aynasını bugün en çok hangi eski kırgınlık ya da beklenti bulandırıyor?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Masnavi, Book I",
+      "metin": "For a mirror to reflect purely, the rust on its surface must first be polished away.",
+      "tefekkur": "What old grievance or expectation is clouding the mirror of your heart today?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "kayip_huzun",
+      "zan"
+    ],
+    "esik": true
+  },
+  {
+    "id": "mevlana-05",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mesnevî (Ayna Bahsi)",
+    "metin": "İnsan insanın aynasıdır; karşındakinde seni en çok öfkelendiren şey, çoğu kez kendi gönlünün gölgesidir.",
+    "tefekkur": "Başkasında tahammül edemediğin bu özellik, senin içinde hangi bastırılmış yere dokunuyor?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Masnavi (Mirror Passage)",
+      "metin": "One human being is a mirror to another; what angers you most in someone else is often a shadow of your own heart.",
+      "tefekkur": "Where inside yourself does this trait you resent in another touch an unexamined nerve?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "zan"
+    ],
+    "esik": false
+  },
+  {
+    "id": "mevlana-06",
+    "yazar": "Mevlânâ",
+    "ekol": "Tasavvuf",
+    "aile": "irfan",
+    "eser": "Mesnevî, Cilt 3",
+    "metin": "İçindeki susuzluk olmasaydı, suyu nereden arardın? Dert, insanı uykudan uyandıran bir habercidir.",
+    "tefekkur": "Bugün seni rahatsız eden bu daralma, hayatında neyi uyandırmaya çalışıyor olabilir?",
+    "en": {
+      "yazar": "Rumi",
+      "ekol": "Sufism",
+      "eser": "Masnavi, Book III",
+      "metin": "Without thirst inside you, why would you ever look for water? Pain is a messenger that wakes us from sleep.",
+      "tefekkur": "What might today's discomfort be trying to awaken in your life?"
+    },
+    "haller": [
+      "kayip_huzun",
+      "kaygi_belirsizlik",
+      "yalnizlik"
+    ],
+    "esik": false
+  }
+]

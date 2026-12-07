@@ -1,0 +1,398 @@
+[
+  {
+    "id": "epiktetos-01",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Enkhiridion, §5",
+    "metin": "İnsanları rahatsız eden olayların kendisi değil, o olaylar hakkında kurdukları yargılardır.",
+    "tefekkur": "Olayın çıplak gerçeği ile ona eklediğin yorumu birbirinden ayırsan geriye ne kalır?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Enchiridion, §5",
+      "metin": "People are disturbed not by events themselves, but by the judgments they form about them.",
+      "tefekkur": "If you separated the bare facts from the story you added to them, what would remain?"
+    },
+    "haller": [
+      "zan",
+      "ofke",
+      "kaygi_belirsizlik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "epiktetos-02",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Enkhiridion, §1",
+    "metin": "Bazı şeyler elimizdedir, bazı şeyler değildir. Elimizde olmayanı zorlamaya kalktığımız an huzursuzluk ve esaret başlar.",
+    "tefekkur": "Bu durumda kontrol edemediğin parçayı bırakıp yalnızca elinde olana dönmek neyi değiştirir?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Enchiridion, §1",
+      "metin": "Some things are within our control and others are not. Suffering begins the moment we try to force what is not ours to control.",
+      "tefekkur": "What shifts if you release what is outside your control and tend solely to what is in your hands?"
+    },
+    "haller": [
+      "kaygi_belirsizlik",
+      "kararsizlik",
+      "kayip_huzun"
+    ],
+    "esik": false
+  },
+  {
+    "id": "epiktetos-03",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Enkhiridion, §23",
+    "metin": "Başkalarının seni övmesine ya da yermesine muhtaç kaldığın sürece kendi hayatının efendisi olamazsın.",
+    "tefekkur": "Başkalarının alkışı kesildiğinde de ayakta kalabilen öz değerin neye dayanıyor?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Enchiridion, §23",
+      "metin": "As long as you depend on others to praise or blame you, you are not the master of your own life.",
+      "tefekkur": "What does your self-worth stand on when the applause stops?"
+    },
+    "haller": [
+      "onay_arayisi",
+      "kibir_haklilik",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "epiktetos-04",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Enkhiridion, §11",
+    "metin": "Hiçbir şey için \"onu kaybettim\" deme; \"emaneti geri verdim\" de.",
+    "tefekkur": "Sahip olduğunu sandığın şeyleri birer emanet gibi görsen, bugünkü tutunman nasıl hafiflerdi?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Enchiridion, §11",
+      "metin": "Never say of anything, \"I have lost it,\" but rather, \"I have returned what was entrusted to me.\"",
+      "tefekkur": "If you viewed what you hold as a temporary trust rather than a possession, how would your grip soften?"
+    },
+    "haller": [
+      "kayip_huzun",
+      "kaygi_belirsizlik",
+      "iliski"
+    ],
+    "esik": false
+  },
+  {
+    "id": "epiktetos-05",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Söylevler, II.17",
+    "metin": "İnsanın zaten bildiğini sandığı şeyi öğrenmesi mümkün değildir.",
+    "tefekkur": "Bu konuda yanılma ihtimaline gerçekten ne kadar yer açabiliyorsun?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Discourses, II.17",
+      "metin": "It is impossible for a person to begin learning what they think they already know.",
+      "tefekkur": "How much room are you genuinely leaving for the possibility that you might be mistaken?"
+    },
+    "haller": [
+      "kibir_haklilik",
+      "zan",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "epiktetos-06",
+    "yazar": "Epiktetos",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Enkhiridion, §43",
+    "metin": "Her şeyin iki kulpu vardır: biri taşınabilir, diğeri taşınamaz. Haksızlık kulpundan değil, kardeşlik kulpundan tut.",
+    "tefekkur": "Yaşadığın bu gerginliğe öfke kulpundan değil de anlayış kulpundan baksan ne görürsün?",
+    "en": {
+      "yazar": "Epictetus",
+      "ekol": "Stoicism",
+      "eser": "Enchiridion, §43",
+      "metin": "Everything has two handles: one by which it can be carried and one by which it cannot. Hold it by the handle of kinship, not grievance.",
+      "tefekkur": "What changes if you pick up this tension by the handle of understanding instead of resentment?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "zan"
+    ],
+    "esik": false
+  },
+  {
+    "id": "marcus-01",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 8.47",
+    "metin": "Dışarıdan gelen bir şey seni üzüyorsa, acı veren o şey değil senin ona verdiğin hükümdür; bunu şimdi geri çekmek ise elindedir.",
+    "tefekkur": "Acıyı büyüten o sert hükmü şu an geri çeksen, içinde ne kadar yer açılır?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 8.47",
+      "metin": "If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it — and this you have the power to revoke right now.",
+      "tefekkur": "How much inner space opens if you withdraw the harsh verdict amplifying this pain?"
+    },
+    "haller": [
+      "ofke",
+      "zan",
+      "kayip_huzun"
+    ],
+    "esik": false
+  },
+  {
+    "id": "marcus-02",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 5.16",
+    "metin": "Zihninde sıkça tuttuğun düşünceler neyse, ruhunun rengi de ona boyanır.",
+    "tefekkur": "Son bir haftadır zihninde en sık dönen cümle ruhunu hangi renge boyuyor?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 5.16",
+      "metin": "The soul becomes dyed with the color of its habitual thoughts.",
+      "tefekkur": "What color has the most repeated thought in your mind dyed your spirit this past week?"
+    },
+    "haller": [
+      "zan",
+      "kaygi_belirsizlik",
+      "kendini_bilme"
+    ],
+    "esik": true
+  },
+  {
+    "id": "marcus-03",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 10.16",
+    "metin": "İyi bir insanın nasıl olması gerektiğini tartışmayı bırak; öyle ol.",
+    "tefekkur": "Konuşmayı ve analiz etmeyi bırakıp bugün fiilen uygulayabileceğin tek erdem hangisi?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 10.16",
+      "metin": "Waste no more time arguing about what a good person should be. Be one.",
+      "tefekkur": "Setting analysis aside, what single virtue can you quietly practice in action today?"
+    },
+    "haller": [
+      "kararsizlik",
+      "kibir_haklilik",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "marcus-04",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 2.1",
+    "metin": "Bugün kibirli, nankör ya da öfkeli insanlarla karşılaşabilirsin; ama onların yaptıkları senin içindeki iyiliği lekeleyemez.",
+    "tefekkur": "Başkasının kabalığına rağmen kendi vakarını ve iyiliğini korumak elinde değil mi?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 2.1",
+      "metin": "Today you may meet arrogance, ingratitude, or anger — yet none of it can stain your own integrity unless you allow it.",
+      "tefekkur": "Even facing someone else's harshness, isn't protecting your own steadiness still in your hands?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "onay_arayisi"
+    ],
+    "esik": false
+  },
+  {
+    "id": "marcus-05",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 4.3",
+    "metin": "İnsanlar dağlarda, kıyılarda sığınak arar; oysa insanın kendi ruhundan daha sakin ve huzurlu hiçbir sığınağı yoktur.",
+    "tefekkur": "Dışarısı susmadığında, kendi içinde dönebileceğin sessiz bir alanın var mı?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 4.3",
+      "metin": "People seek retreats in the mountains or by the sea, yet nowhere can a person find a quieter refuge than within their own soul.",
+      "tefekkur": "When the outer world will not quiet down, where is the still room inside you that you can return to?"
+    },
+    "haller": [
+      "yalnizlik",
+      "kaygi_belirsizlik",
+      "kendini_bilme"
+    ],
+    "esik": true
+  },
+  {
+    "id": "marcus-06",
+    "yazar": "Marcus Aurelius",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Kendime Düşünceler, 5.20",
+    "metin": "Yolun önündeki engel, yolun kendisi haline gelir.",
+    "tefekkur": "Bugün karşına çıkan bu direnç, sende hangi sabrı ya da beceriyi büyütmek için duruyor?",
+    "en": {
+      "yazar": "Marcus Aurelius",
+      "ekol": "Stoicism",
+      "eser": "Meditations, 5.20",
+      "metin": "What stands in the way becomes the way.",
+      "tefekkur": "What patience or strength might today's resistance be quietly asking you to grow?"
+    },
+    "haller": [
+      "kararsizlik",
+      "kayip_huzun",
+      "kaygi_belirsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "seneca-01",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Lucilius'a Mektuplar, 13.4",
+    "metin": "Gerçeklikten çok hayal gücümüzde acı çekeriz.",
+    "tefekkur": "Korktuğun senaryoların kaçı gerçekten yaşandı, kaçı yalnızca zihninin kurgusu?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "Letters to Lucilius, 13.4",
+      "metin": "We suffer more often in imagination than in reality.",
+      "tefekkur": "How much of what you fear right now has actually happened, and how much is rehearsal in your mind?"
+    },
+    "haller": [
+      "kaygi_belirsizlik",
+      "zan",
+      "yalnizlik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "seneca-02",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Yaşamın Kısalığı Üzerine, 1.3",
+    "metin": "Zamanımız az değil; çoğu zaman onu boşa harcadığımız için az sanırız.",
+    "tefekkur": "Bugün vaktini en çok hangi kaygı, tartışma veya dikkat dağıtıcıya kaptırdın?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "On the Shortness of Life, 1.3",
+      "metin": "It is not that we have a short time to live, but that we waste much of it.",
+      "tefekkur": "Which worry, argument, or distraction quietly claimed most of your hours today?"
+    },
+    "haller": [
+      "kararsizlik",
+      "kendini_bilme",
+      "onay_arayisi"
+    ],
+    "esik": false
+  },
+  {
+    "id": "seneca-03",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Lucilius'a Mektuplar, 28",
+    "metin": "İnsan kendi içinde barışık değilse, ne yer değiştirmekle ne de kalabalıklar içinde huzur bulabilir.",
+    "tefekkur": "Kaçmaya çalıştığın huzursuzluk mekânda mı, yoksa yanında taşıdığın zihinde mi?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "Letters to Lucilius, 28",
+      "metin": "Changing places will not bring peace to a mind at war with itself, for you carry yourself wherever you go.",
+      "tefekkur": "Does the restlessness you want to escape live in your surroundings, or in the mind you carry?"
+    },
+    "haller": [
+      "yalnizlik",
+      "kayip_huzun",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "seneca-04",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Öfke Üzerine, II.29",
+    "metin": "Öfkenin en büyük ilacı ertelemektir; ilk anın ateşi geçsin diye zaman kazan.",
+    "tefekkur": "Tepki vermeden önce yalnızca on dakika sussan, söyleyeceğin söz nasıl değişir?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "On Anger, II.29",
+      "metin": "The greatest remedy for anger is delay — buy time so the first heat can subside.",
+      "tefekkur": "If you paused in silence for just ten minutes before answering, how would your words change?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "kararsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "seneca-05",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Lucilius'a Mektuplar, 7.8",
+    "metin": "Kendi içine çekil; kendini alkışlatmak için değil, daha iyi bir insan olmak için yaşa.",
+    "tefekkur": "Bugünkü çaban gösteri için mi, yoksa gerçekten olgunlaşmak için mi?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "Letters to Lucilius, 7.8",
+      "metin": "Retire into yourself as much as you can; live not to earn applause, but to become a truer person.",
+      "tefekkur": "Is your effort today aimed at performance, or at quiet inner growth?"
+    },
+    "haller": [
+      "onay_arayisi",
+      "yalnizlik",
+      "kendini_bilme"
+    ],
+    "esik": false
+  },
+  {
+    "id": "seneca-06",
+    "yazar": "Seneca",
+    "ekol": "Stoa",
+    "aile": "stoa",
+    "eser": "Lucilius'a Mektuplar, 101.9",
+    "metin": "Geleceğe dair bitmeyen bekleyiş, insanın elindeki bugünü yaşamasına en büyük engeldir.",
+    "tefekkur": "Yarının hesabını bir kenara bırakıp şu anın hakkını nasıl verebilirsin?",
+    "en": {
+      "yazar": "Seneca",
+      "ekol": "Stoicism",
+      "eser": "Letters to Lucilius, 101.9",
+      "metin": "The greatest obstacle to living is expectancy, which hangs upon tomorrow and loses today.",
+      "tefekkur": "Setting aside tomorrow's scorekeeping, how can you fully meet the hour in front of you?"
+    },
+    "haller": [
+      "kaygi_belirsizlik",
+      "kararsizlik",
+      "kayip_huzun"
+    ],
+    "esik": false
+  }
+]

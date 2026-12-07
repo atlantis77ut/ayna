@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hacibektas-01",
+    "yazar": "Hacı Bektaş-ı Velî",
+    "ekol": "Anadolu İrfanı",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "Eline, beline, diline sahip ol.",
+    "tefekkur": "Bugün kontrolünü en çabuk kaybettiğin yer hangisi: dilin mi, öfken mi, dürtülerin mi?",
+    "en": {
+      "yazar": "Haci Bektash Veli",
+      "ekol": "Anatolian Wisdom",
+      "eser": "Makalat",
+      "metin": "Be master of your hands, your impulses, and your tongue.",
+      "tefekkur": "Where do you lose your steadiness fastest today — in your words, your anger, or your impulses?"
+    },
+    "haller": [
+      "ofke",
+      "kibir_haklilik",
+      "kendini_bilme"
+    ],
+    "esik": true
+  },
+  {
+    "id": "hacibektas-02",
+    "yazar": "Hacı Bektaş-ı Velî",
+    "ekol": "Anadolu İrfanı",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "İncinsen de incitme.",
+    "tefekkur": "İncinmiş olmak, karşılık olarak bir başkasını incitmeyi haklı kılar mı?",
+    "en": {
+      "yazar": "Haci Bektash Veli",
+      "ekol": "Anatolian Wisdom",
+      "eser": "Makalat",
+      "metin": "Even when you are hurt, do not hurt in return.",
+      "tefekkur": "Does having been wounded justify passing that wound along to someone else?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "kayip_huzun"
+    ],
+    "esik": true
+  },
+  {
+    "id": "hacibektas-03",
+    "yazar": "Hacı Bektaş-ı Velî",
+    "ekol": "Anadolu İrfanı",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "Ne ararsan kendinde ara; hararet nardadır, sacda değildir.",
+    "tefekkur": "Dış koşulları suçlamayı bir an bıraksan, kendi içinde dönüştürebileceğin ilk şey ne?",
+    "en": {
+      "yazar": "Haci Bektash Veli",
+      "ekol": "Anatolian Wisdom",
+      "eser": "Makalat",
+      "metin": "Whatever you seek, seek it within yourself; the heat belongs to the fire, not the pan.",
+      "tefekkur": "If you paused blaming external circumstances, what is the first thing within you that could shift?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "yalnizlik",
+      "kararsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "hacibektas-04",
+    "yazar": "Hacı Bektaş-ı Velî",
+    "ekol": "Anadolu İrfanı",
+    "aile": "irfan",
+    "eser": "Makâlât",
+    "metin": "Düşmanının dahi insan olduğunu unutma.",
+    "tefekkur": "Sana zorluk çıkaran kişinin hikâyesinde görmezden geldiğin bir acı olabilir mi?",
+    "en": {
+      "yazar": "Haci Bektash Veli",
+      "ekol": "Anatolian Wisdom",
+      "eser": "Makalat",
+      "metin": "Never forget that even your adversary is a human being.",
+      "tefekkur": "Could there be an unseen pain in the story of the person troubling you right now?"
+    },
+    "haller": [
+      "ofke",
+      "iliski",
+      "zan"
+    ],
+    "esik": false
+  }
+]

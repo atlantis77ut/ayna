@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AYNA Verified Wisdom Collection",
+  "description": "Array of verified, source-attributed bilingual (TR/EN) wisdom entries for AYNA.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "yazar",
+      "ekol",
+      "aile",
+      "eser",
+      "metin",
+      "tefekkur",
+      "en",
+      "haller",
+      "esik"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+        "description": "Unique kebab-case slug (e.g., yunus-07, sadi-01, seneca-07)."
+      },
+      "yazar": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Author name in Turkish."
+      },
+      "ekol": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Tradition or philosophical school in Turkish (e.g., Tasavvuf, Stoa, Hikmet)."
+      },
+      "aile": {
+        "type": "string",
+        "enum": ["irfan", "stoa"],
+        "description": "Dual-echo pairing family: 'irfan' (contemplative/heart-centered) or 'stoa' (philosophical/rational)."
+      },
+      "eser": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Verified work title and section/book reference in Turkish."
+      },
+      "metin": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 420,
+        "description": "Quote text in Turkish."
+      },
+      "tefekkur": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 260,
+        "pattern": "\\?$",
+        "description": "One gentle Socratic reflection question in Turkish, ending with '?'."
+      },
+      "en": {
+        "type": "object",
+        "required": ["yazar", "ekol", "eser", "metin", "tefekkur"],
+        "additionalProperties": false,
+        "properties": {
+          "yazar": { "type": "string", "minLength": 2 },
+          "ekol": { "type": "string", "minLength": 2 },
+          "eser": { "type": "string", "minLength": 2 },
+          "metin": { "type": "string", "minLength": 10, "maxLength": 420 },
+          "tefekkur": { "type": "string", "minLength": 10, "maxLength": 260, "pattern": "\\?$" }
+        }
+      },
+      "haller": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "ofke",
+            "onay_arayisi",
+            "kaygi_belirsizlik",
+            "kayip_huzun",
+            "kibir_haklilik",
+            "kararsizlik",
+            "iliski",
+            "yalnizlik",
+            "zan",
+            "kendini_bilme"
+          ]
+        }
+      },
+      "esik": {
+        "type": "boolean",
+        "description": "Whether this entry can appear as the Daily Threshold quote."
+      },
+      "kaynak_notu": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Optional verification note (edition, translator, or scholarly citation)."
+      },
+      "katki": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Optional contributor attribution (e.g., GitHub handle '@username')."
+      }
+    }
+  }
+}

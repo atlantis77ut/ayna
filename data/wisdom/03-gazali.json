@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gazali-01",
+    "yazar": "İmam Gazâlî",
+    "ekol": "Hikmet ve Muhasebe",
+    "aile": "irfan",
+    "eser": "Kimyâ-yı Saâdet",
+    "metin": "Kendini bilmeyen, hakikati nasıl bilsin? Kalbin en büyük perdesi, fark edilmeden büyüyen kendi arzularıdır.",
+    "tefekkur": "Şu an ihtiyaç sandığın şey gerçekten bir ihtiyaç mı, yoksa alışılmış bir arzu mu?",
+    "en": {
+      "yazar": "Al-Ghazali",
+      "ekol": "Wisdom & Self-Audit",
+      "eser": "The Alchemy of Happiness",
+      "metin": "How can one who does not know themselves know the truth? The heart's thickest veil is its own unexamined desires.",
+      "tefekkur": "Is what you feel you need right now a true need, or simply an unexamined craving?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "onay_arayisi",
+      "kibir_haklilik"
+    ],
+    "esik": true
+  },
+  {
+    "id": "gazali-02",
+    "yazar": "İmam Gazâlî",
+    "ekol": "Hikmet ve Muhasebe",
+    "aile": "irfan",
+    "eser": "İhyâ-u Ulûmi'd-Dîn (Öfke Bahsi)",
+    "metin": "Öfke, aklın ışığını örten bir ateştir; o ateş dinmeden verilen hüküm adaletten uzak düşer.",
+    "tefekkur": "Şimdi değil de yarın sabah sakin kafayla karar versen, aynı tepkiyi verir miydin?",
+    "en": {
+      "yazar": "Al-Ghazali",
+      "ekol": "Wisdom & Self-Audit",
+      "eser": "Ihya Ulum al-Din (On Anger)",
+      "metin": "Anger is a fire that blinds the light of reason; any judgment made before the fire cools drifts far from justice.",
+      "tefekkur": "If you waited until tomorrow morning with a calm mind, would you respond the same way?"
+    },
+    "haller": [
+      "ofke",
+      "kararsizlik",
+      "iliski"
+    ],
+    "esik": false
+  },
+  {
+    "id": "gazali-03",
+    "yazar": "İmam Gazâlî",
+    "ekol": "Hikmet ve Muhasebe",
+    "aile": "irfan",
+    "eser": "İhyâ-u Ulûmi'd-Dîn (İhlâs ve Riyâ)",
+    "metin": "İnsanların övgüsüne bağlanan kalp, onların sessizliğiyle sarsılır; gerçek özgürlük, niyetin yalnızca hakikate dönmesidir.",
+    "tefekkur": "Kimse alkışlamasa ve kimse görmese, bu eylemi yine aynı özenle yapar mıydın?",
+    "en": {
+      "yazar": "Al-Ghazali",
+      "ekol": "Wisdom & Self-Audit",
+      "eser": "Ihya Ulum al-Din (On Sincerity)",
+      "metin": "A heart tethered to people's praise is shaken by their silence; true freedom begins when intention turns solely toward truth.",
+      "tefekkur": "If no one applauded and no one watched, would you still do this with the same care?"
+    },
+    "haller": [
+      "onay_arayisi",
+      "kibir_haklilik",
+      "kaygi_belirsizlik"
+    ],
+    "esik": false
+  },
+  {
+    "id": "gazali-04",
+    "yazar": "İmam Gazâlî",
+    "ekol": "Hikmet ve Muhasebe",
+    "aile": "irfan",
+    "eser": "İhyâ-u Ulûmi'd-Dîn (Murâkabe ve Muhâsebe)",
+    "metin": "Günün sonunda nefsini sessizce hesaba çekmek, yarının pişmanlığını bugünden söndürmektir.",
+    "tefekkur": "Bugünü dürüstçe tarttığında, kendine teşekkür edeceğin ve düzelteceğin tek şey ne?",
+    "en": {
+      "yazar": "Al-Ghazali",
+      "ekol": "Wisdom & Self-Audit",
+      "eser": "Ihya Ulum al-Din (On Vigilance)",
+      "metin": "Holding yourself quietly to account at day's end extinguishes tomorrow's regret today.",
+      "tefekkur": "Weighing today honestly, what is one thing to thank yourself for and one thing to mend?"
+    },
+    "haller": [
+      "kendini_bilme",
+      "kararsizlik",
+      "kayip_huzun"
+    ],
+    "esik": true
+  },
+  {
+    "id": "gazali-05",
+    "yazar": "İmam Gazâlî",
+    "ekol": "Hikmet ve Muhasebe",
+    "aile": "irfan",
+    "eser": "Eyyühe'l-Veled",
+    "metin": "Amelsiz ilim yük gibidir; insan bildiği tek bir hakikati hayatına indirmediği sürece yalnızca söz biriktirir.",
+    "tefekkur": "Zaten bildiğin ama ertelediğin hangi küçük doğruyu bugün hayata geçirebilirsin?",
+    "en": {
+      "yazar": "Al-Ghazali",
+      "ekol": "Wisdom & Self-Audit",
+      "eser": "Letter to a Disciple",
+      "metin": "Knowledge without action is mere weight; until you live even one truth you already know, you only collect words.",
+      "tefekkur": "What small truth do you already know yet keep postponing in practice?"
+    },
+    "haller": [
+      "kararsizlik",
+      "kendini_bilme",
+      "kibir_haklilik"
+    ],
+    "esik": false
+  }
+]

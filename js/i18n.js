@@ -133,7 +133,11 @@
       backupReadErr: 'Dosya okunamadı; geçerli bir .ayna veya .json yedeği seç.',
       backupMerged: (n) => `Yedek başarıyla birleştirildi (${n} yeni kayıt eklendi).`,
       backupWrongPass: 'Yedek parolası hatalı.',
-      wrongPass: 'Parola hatalı.'
+      wrongPass: 'Parola hatalı.',
+      emptyInitialErr: 'Önce aklından geçen tek bir cümleyi yaz.',
+      emptyClarityErr: 'Kapanış için tek bir berraklık cümlesi yaz.',
+      confirmAnotherSession: 'Bugün zaten sakin bir oturum tamamladın. Yine de yeni bir oturum açmak ister misin?',
+      viewDialogueSummary: '3 adımlı muhasebe diyaloğunu gör'
     },
 
     en: {
@@ -261,7 +265,11 @@
       backupReadErr: 'Could not read file; choose a valid .ayna or .json backup.',
       backupMerged: (n) => `Backup merged successfully (${n} new ${n === 1 ? 'entry' : 'entries'} added).`,
       backupWrongPass: 'Incorrect backup passphrase.',
-      wrongPass: 'Incorrect passphrase.'
+      wrongPass: 'Incorrect passphrase.',
+      emptyInitialErr: 'Write at least one honest sentence first.',
+      emptyClarityErr: 'Write a single clarity sentence to close.',
+      confirmAnotherSession: 'You already completed a quiet session today. Start another session anyway?',
+      viewDialogueSummary: 'View 3-step reflection dialogue'
     }
   };
 
