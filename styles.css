@@ -252,6 +252,10 @@ textarea:focus, input:focus, select:focus {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.2s ease;
 }
 

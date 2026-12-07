@@ -220,8 +220,50 @@
 
       <!-- VIEW 3: DOĞRULANMIŞ HİKMET HAZİNESİ -->
       <section id="view-corpus" class="view">
-        <h2 class="prompt-title"><span data-i18n="corpusTitle"></span> (<span id="corpusCount"></span>)</h2>
+        <div class="actions" style="margin-top:0; margin-bottom:10px;">
+          <h2 class="prompt-title" style="margin:0;"><span data-i18n="corpusTitle"></span> (<span id="corpusCount"></span>)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="toggleAddWisdomBtn" type="button" data-i18n="addWisdomToggleBtn"></button>
+            <a class="btn" id="proposeWisdomLink" href="https://github.com/atlantis77ut/ayna/issues/new?template=wisdom-proposal.md" target="_blank" rel="noopener noreferrer" data-i18n="proposeWisdomBtn"></a>
+          </div>
+        </div>
         <p class="prompt-hint" data-i18n="corpusHint"></p>
+
+        <!-- Kişisel Hazineye Yerel Ekleme Paneli -->
+        <div id="addWisdomPanel" class="backup-panel hidden">
+          <div class="setting-label" style="margin-bottom:4px;" data-i18n="addWisdomTitle"></div>
+          <p class="prompt-hint" style="margin-bottom:12px;" data-i18n="addWisdomDesc"></p>
+
+          <div class="field-group" style="margin-top:0;">
+            <label for="customWisdomAuthor" data-i18n="wisdomAuthorLabel"></label>
+            <input type="text" id="customWisdomAuthor" data-i18n-placeholder="wisdomAuthorPlaceholder" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="customWisdomSource" data-i18n="wisdomSourceLabel"></label>
+            <input type="text" id="customWisdomSource" data-i18n-placeholder="wisdomSourcePlaceholder" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="customWisdomTradition" data-i18n="wisdomTraditionLabel"></label>
+            <input type="text" id="customWisdomTradition" data-i18n-placeholder="wisdomTraditionPlaceholder" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="customWisdomText" data-i18n="wisdomTextLabel"></label>
+            <textarea id="customWisdomText" rows="3" data-i18n-placeholder="wisdomTextPlaceholder"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="customWisdomQuestion" data-i18n="wisdomQuestionLabel"></label>
+            <input type="text" id="customWisdomQuestion" data-i18n-placeholder="wisdomQuestionPlaceholder" autocomplete="off">
+          </div>
+
+          <div class="actions" style="margin-top:14px;">
+            <span id="customWisdomMsg" class="prompt-hint" style="margin:0;"></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-ghost" id="cancelCustomWisdomBtn" type="button" data-i18n="wisdomCancelBtn"></button>
+              <button class="btn btn-primary" id="saveCustomWisdomBtn" type="button" data-i18n="wisdomSaveBtn"></button>
+            </div>
+          </div>
+        </div>
+
         <div class="filter-row" id="corpusFilters"></div>
         <div id="corpusList"></div>
       </section>

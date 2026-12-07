@@ -566,11 +566,28 @@
         ? currentVault.values
         : ['durustluk', 'sukunet', 'sefkat']);
 
+    const existingWisdom = Array.isArray(currentVault.customWisdom) ? currentVault.customWisdom : [];
+    const incomingWisdom = Array.isArray(importedPayload.customWisdom) ? importedPayload.customWisdom : [];
+    const wisdomById = new Map();
+    for (const w of existingWisdom) {
+      if (w && w.id) wisdomById.set(w.id, w);
+    }
+    let addedWisdomCount = 0;
+    for (const w of incomingWisdom) {
+      if (w && w.id && typeof w.yazar === 'string' && typeof w.eser === 'string' && typeof w.metin === 'string' && !wisdomById.has(w.id)) {
+        wisdomById.set(w.id, { ...w, custom: true });
+        addedWisdomCount += 1;
+      }
+    }
+    const mergedCustomWisdom = Array.from(wisdomById.values());
+
     return {
       entries: mergedEntries,
       starredIds: mergedStars,
       values: mergedValues,
-      addedCount
+      customWisdom: mergedCustomWisdom,
+      addedCount,
+      addedWisdomCount
     };
   }
 

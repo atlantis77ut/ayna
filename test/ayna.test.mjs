@@ -182,7 +182,11 @@ test('encrypted .ayna backup roundtrip and deduplicated mergeVaultBackup', async
       { id: 'e-2', createdAt: '2026-12-06T11:00:00Z', hal: 'zan', clarity: 'Yedekten gelen yeni kayıt' }
     ],
     starredIds: ['yunus-01', 'marcus-01'],
-    values: ['durustluk', 'sabir']
+    values: ['durustluk', 'sabir'],
+    customWisdom: [
+      { id: 'custom-1', yazar: 'Sadi-i Şîrâzî', ekol: 'Hikmet', eser: 'Gülistân', metin: 'İnsanlar bir bedenin uzuvları gibidir.' },
+      { id: 'custom-2', yazar: 'Seneca', ekol: 'Stoa', eser: 'Mektuplar', metin: 'Sakin zihin kendine yeter.' }
+    ]
   };
 
   const encryptedBackup = await CRYPTO.encryptJson(backupPayload, 'yedek-parolasi');
@@ -191,12 +195,17 @@ test('encrypted .ayna backup roundtrip and deduplicated mergeVaultBackup', async
   const currentVault = {
     entries: [{ id: 'e-1', createdAt: '2026-12-05T10:00:00Z', hal: 'ofke', clarity: 'Mevcut kayıt' }],
     starredIds: ['yunus-01', 'epiktetos-01'],
-    values: ['durustluk', 'sukunet', 'sefkat']
+    values: ['durustluk', 'sukunet', 'sefkat'],
+    customWisdom: [
+      { id: 'custom-1', yazar: 'Sadi-i Şîrâzî', ekol: 'Hikmet', eser: 'Gülistân', metin: 'İnsanlar bir bedenin uzuvları gibidir.', custom: true }
+    ]
   };
 
   const merged = mergeVaultBackup(currentVault, decrypted);
   assert.equal(merged.addedCount, 1);
+  assert.equal(merged.addedWisdomCount, 1);
   assert.equal(merged.entries.length, 2);
+  assert.equal(merged.customWisdom.length, 2);
   assert.equal(merged.entries[0].id, 'e-2'); // newest first
   assert.deepEqual(new Set(merged.starredIds), new Set(['yunus-01', 'epiktetos-01', 'marcus-01']));
   assert.deepEqual(merged.values, ['durustluk', 'sabir']);

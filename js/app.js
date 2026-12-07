@@ -33,6 +33,7 @@
     entries: [],
     starredIds: [],
     values: ['durustluk', 'sukunet', 'sefkat'],
+    customWisdom: [],
     ai: {
       provider: 'offline',
       geminiApiKey: '',
@@ -144,10 +145,14 @@
     const validVals = Array.isArray(raw && raw.values)
       ? raw.values.filter((v) => Boolean(DEGERLER[v])).slice(0, 5)
       : [];
+    const validCustom = Array.isArray(raw && raw.customWisdom)
+      ? raw.customWisdom.filter((w) => w && w.id && w.yazar && w.eser && w.metin).map((w) => ({ ...w, custom: true }))
+      : [];
     return {
       entries: Array.isArray(raw && raw.entries) ? raw.entries : [],
       starredIds: Array.isArray(raw && raw.starredIds) ? raw.starredIds : [],
       values: validVals.length > 0 ? validVals : ['durustluk', 'sukunet', 'sefkat'],
+      customWisdom: validCustom,
       ai: {
         provider: ['offline', 'gemini', 'ollama'].includes(ai.provider) ? ai.provider : 'offline',
         geminiApiKey: typeof ai.geminiApiKey === 'string' ? ai.geminiApiKey : '',
@@ -257,7 +262,10 @@
     if (navBtn) navBtn.classList.add('active');
 
     if (viewName === 'journal') renderJournal();
-    if (viewName === 'corpus') renderCorpus(state.corpusFilter);
+    if (viewName === 'corpus') {
+      renderCorpusFilters();
+      renderCorpus(state.corpusFilter);
+    }
     if (viewName === 'settings') renderSettings();
   }
 
@@ -281,12 +289,20 @@
     await persistVault();
   }
 
+  function getAllWisdom() {
+    return [...vault.customWisdom, ...HIKMET_CORPUS];
+  }
+
+  function updateCorpusCount() {
+    $('corpusCount').textContent = t().corpusCount(getAllWisdom().length);
+  }
+
   // --- Eşik & Oturum ---
   function initThreshold() {
     const quote = localizeQuote(getDailyThresholdQuote(), currentLang);
     $('thresholdQuote').textContent = `“${quote.metin}”`;
     $('thresholdSource').textContent = `— ${quote.yazar}, ${quote.eser}`;
-    $('corpusCount').textContent = t().corpusCount(HIKMET_CORPUS.length);
+    updateCorpusCount();
   }
 
   function renderThread(containerId) {
@@ -668,6 +684,9 @@
       { key: 'all', label: str.filterAll },
       { key: 'starred', label: str.filterStarred }
     ];
+    if (vault.customWisdom.length > 0) {
+      filters.push({ key: 'personal', label: str.filterPersonal });
+    }
 
     const seenAuthors = new Set();
     let hasStoa = false;
@@ -688,6 +707,10 @@
       filters.push({ key: 'Stoa', label: str.filterStoa });
     }
 
+    if (state.corpusFilter === 'personal' && vault.customWisdom.length === 0) {
+      state.corpusFilter = 'all';
+    }
+
     const wrap = $('corpusFilters');
     wrap.innerHTML = filters
       .map((f) => `<button type="button" class="chip ${state.corpusFilter === f.key ? 'active' : ''}" data-filter="${escapeHtml(f.key)}">${escapeHtml(f.label)}</button>`)
@@ -704,10 +727,12 @@
 
   function renderCorpus(filter) {
     state.corpusFilter = filter || 'all';
+    updateCorpusCount();
     const str = t();
-    const items = HIKMET_CORPUS.filter((q) => {
+    const items = getAllWisdom().filter((q) => {
       if (state.corpusFilter === 'all') return true;
       if (state.corpusFilter === 'starred') return isStarred(q.id);
+      if (state.corpusFilter === 'personal') return Boolean(q.custom);
       if (state.corpusFilter === 'Stoa') return q.aile === 'stoa';
       return q.yazar === state.corpusFilter;
     });
@@ -720,17 +745,22 @@
 
     list.innerHTML = items
       .map((rawQ) => {
-        const q = localizeQuote(rawQ, currentLang);
+        const q = rawQ.custom ? rawQ : localizeQuote(rawQ, currentLang);
         const starred = isStarred(q.id);
+        const badgeText = q.ekol || str.wisdomPersonalBadge;
+        const deleteBtn = rawQ.custom
+          ? `<button type="button" class="star-btn" data-corpus-delete="${escapeHtml(q.id)}">${escapeHtml(str.deleteWisdomBtn)}</button>`
+          : '';
         return `
           <article class="entry-card">
             <div class="entry-head">
               <span>${escapeHtml(q.yazar)} • <em>${escapeHtml(q.eser)}</em></span>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="hal-badge">${escapeHtml(q.ekol)}</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="hal-badge">${escapeHtml(badgeText)}</span>
                 <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-corpus-star="${escapeHtml(q.id)}">
                   ${starred ? str.starredBtn : str.starBtn}
                 </button>
+                ${deleteBtn}
               </div>
             </div>
             <p class="entry-clarity">“${escapeHtml(q.metin)}”</p>
@@ -743,6 +773,18 @@
     list.querySelectorAll('[data-corpus-star]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         await toggleStar(btn.getAttribute('data-corpus-star'));
+        renderCorpus(state.corpusFilter);
+      });
+    });
+
+    list.querySelectorAll('[data-corpus-delete]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!window.confirm(t().confirmDeleteWisdom)) return;
+        const delId = btn.getAttribute('data-corpus-delete');
+        vault.customWisdom = vault.customWisdom.filter((w) => w.id !== delId);
+        vault.starredIds = vault.starredIds.filter((id) => id !== delId);
+        await persistVault();
+        renderCorpusFilters();
         renderCorpus(state.corpusFilter);
       });
     });
@@ -936,10 +978,72 @@
       vault.entries = merged.entries;
       vault.starredIds = merged.starredIds;
       vault.values = merged.values;
+      vault.customWisdom = merged.customWisdom;
       await persistVault();
       renderJournal();
+      renderCorpusFilters();
+      renderCorpus(state.corpusFilter);
       setBackupStatus(t().backupMerged(merged.addedCount), false);
     }
+
+    function resetCustomWisdomForm() {
+      $('customWisdomAuthor').value = '';
+      $('customWisdomSource').value = '';
+      $('customWisdomTradition').value = '';
+      $('customWisdomText').value = '';
+      $('customWisdomQuestion').value = '';
+      $('customWisdomMsg').textContent = '';
+      $('customWisdomMsg').className = 'prompt-hint';
+    }
+
+    $('toggleAddWisdomBtn').addEventListener('click', () => {
+      const panel = $('addWisdomPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        $('customWisdomMsg').textContent = '';
+        $('customWisdomAuthor').focus();
+      }
+    });
+
+    $('cancelCustomWisdomBtn').addEventListener('click', () => {
+      resetCustomWisdomForm();
+      $('addWisdomPanel').classList.add('hidden');
+    });
+
+    $('saveCustomWisdomBtn').addEventListener('click', async () => {
+      const str = t();
+      const yazar = $('customWisdomAuthor').value.trim();
+      const eser = $('customWisdomSource').value.trim();
+      const ekol = $('customWisdomTradition').value.trim() || str.wisdomPersonalBadge;
+      const metin = $('customWisdomText').value.trim();
+      const tefekkur = $('customWisdomQuestion').value.trim();
+      const msg = $('customWisdomMsg');
+
+      if (!yazar || !eser || !metin) {
+        msg.className = 'status-err';
+        msg.textContent = str.wisdomRequiredErr;
+        return;
+      }
+
+      const item = {
+        id: 'custom-' + Date.now(),
+        yazar,
+        ekol,
+        eser,
+        metin,
+        tefekkur,
+        custom: true,
+        createdAt: new Date().toISOString()
+      };
+
+      vault.customWisdom.unshift(item);
+      await persistVault();
+      resetCustomWisdomForm();
+      msg.className = 'status-ok';
+      msg.textContent = str.wisdomAddedOk;
+      renderCorpusFilters();
+      renderCorpus('personal');
+    });
 
     $('toggleValuesEditorBtn').addEventListener('click', () => {
       $('compassValuesEditor').classList.toggle('hidden');
@@ -969,7 +1073,8 @@
           exportedAt: new Date().toISOString(),
           entries: vault.entries,
           starredIds: vault.starredIds,
-          values: vault.values
+          values: vault.values,
+          customWisdom: vault.customWisdom
         };
         const envelope = await CRYPTO.encryptJson(payload, pass);
         downloadFile(`ayna-yedek-${new Date().toISOString().slice(0, 10)}.ayna`, JSON.stringify(envelope, null, 2));
@@ -986,7 +1091,8 @@
         exportedAt: new Date().toISOString(),
         entries: vault.entries,
         starredIds: vault.starredIds,
-        values: vault.values
+        values: vault.values,
+        customWisdom: vault.customWisdom
       };
       downloadFile(`ayna-defteri-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2));
       setBackupStatus(t().backupJsonDone, false);
